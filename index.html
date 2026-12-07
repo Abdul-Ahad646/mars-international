@@ -14,6 +14,8 @@
     <title>MARS International — Fresh Fruits &amp; Vegetables Exporter, Bangladesh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" />
+    <link rel="preconnect" href="https://mars-international-dd14d-default-rtdb.asia-southeast1.firebasedatabase.app" />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
@@ -965,8 +967,6 @@
 
     <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
       /* ============================================================
          MARS dynamic data — the whole public site renders from this
@@ -979,25 +979,99 @@
          this panel (the database rules allow enquiry reads only for
          the signed-in admin). If Firebase cannot be reached, the
          built-in catalogue below is shown as a fallback.
+
+         Sign-in talks to Firebase's Identity Toolkit REST endpoint
+         directly — no Auth SDK. The old compat SDK scripts made the
+         admin page take a very long time to appear after login: they
+         were two large blocking downloads, and the SDK resolves the
+         signed-in user and ID token through IndexedDB storage plus a
+         cross-origin helper iframe on firebaseapp.com, which stalls
+         for many seconds inside embedded webviews. One fetch now does
+         the whole sign-in (refreshed via the secure-token endpoint
+         when it nears expiry), so the admin opens as soon as Firebase
+         answers. The session is saved in this browser (localStorage)
+         and a per-tab flag remembers that the admin panel was open,
+         so reloading the page while in the admin panel returns to
+         the panel instead of falling back to the public website.
+         Logging out clears the saved session completely.
          ============================================================ */
       var FB_BASE = 'https://mars-international-dd14d-default-rtdb.asia-southeast1.firebasedatabase.app';
-      var fbAuth = null;
-      try {
-        if (window.firebase && firebase.initializeApp) {
-          firebase.initializeApp({
-            apiKey: 'AIzaSyCh5p75BqHlGuU2JjPiIWVs30Uisa_bOj4',
-            authDomain: 'mars-international-dd14d.firebaseapp.com',
-            databaseURL: FB_BASE,
-            projectId: 'mars-international-dd14d',
-            appId: '1:777004851961:web:dcd45cac162035cc967828'
-          });
-          fbAuth = firebase.auth();
-          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
-        }
-      } catch (e) { fbAuth = null; }
+      var FB_KEY = 'AIzaSyCh5p75BqHlGuU2JjPiIWVs30Uisa_bOj4';
+      var AUTH_KEY = 'mars_admin_session_v1';
+      var VIEW_KEY = 'mars_admin_open';
+      var authSession = null;  /* { email, idToken, refreshToken, exp } */
+      var tokenRefresh = null; /* in-flight token-refresh promise, shared by parallel calls */
+      function persistSession() {
+        try {
+          if (authSession) localStorage.setItem(AUTH_KEY, JSON.stringify(authSession));
+          else localStorage.removeItem(AUTH_KEY);
+        } catch (e) { /* storage unavailable (private mode / sandbox) — session stays in memory */ }
+      }
+      function restoreSession() {
+        try {
+          var raw = localStorage.getItem(AUTH_KEY);
+          if (!raw) return null;
+          var s = JSON.parse(raw);
+          if (!s || !s.email || !s.idToken) return null;
+          if (!s.refreshToken && s.exp && Date.now() > s.exp) { localStorage.removeItem(AUTH_KEY); return null; }
+          return s;
+        } catch (e) { return null; }
+      }
+      function setAdminViewFlag(on) {
+        try {
+          if (on) sessionStorage.setItem(VIEW_KEY, '1');
+          else sessionStorage.removeItem(VIEW_KEY);
+        } catch (e) {}
+        try {
+          if (on) { if (window.location.hash !== '#admin') history.replaceState(null, '', '#admin'); }
+          else if (window.location.hash === '#admin') history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+      function wasAdminOpen() {
+        try { if (sessionStorage.getItem(VIEW_KEY) === '1') return true; } catch (e) {}
+        return window.location.hash === '#admin';
+      }
+      authSession = restoreSession();
       function fbToken() {
-        if (fbAuth && fbAuth.currentUser) return fbAuth.currentUser.getIdToken().catch(function () { return null; });
-        return Promise.resolve(null);
+        if (!authSession) return Promise.resolve(null);
+        if (Date.now() < authSession.exp - 60000) return Promise.resolve(authSession.idToken);
+        if (!authSession.refreshToken) return Promise.resolve(authSession.idToken);
+        if (!tokenRefresh) {
+          tokenRefresh = fetch('https://securetoken.googleapis.com/v1/token?key=' + FB_KEY, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(authSession.refreshToken)
+          }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+            tokenRefresh = null;
+            if (j && j.id_token && authSession) {
+              authSession.idToken = j.id_token;
+              if (j.refresh_token) authSession.refreshToken = j.refresh_token;
+              authSession.exp = Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000;
+              persistSession();
+            }
+            return authSession ? authSession.idToken : null;
+          }).catch(function () {
+            tokenRefresh = null;
+            return authSession ? authSession.idToken : null;
+          });
+        }
+        return tokenRefresh;
+      }
+      function fbSignIn(email, pass) {
+        return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + FB_KEY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: pass, returnSecureToken: true })
+        }).then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (j) {
+            if (!r.ok || !j || !j.idToken) {
+              var e = new Error('sign-in failed');
+              e.fbCode = (j && j.error && j.error.message) || '';
+              throw e;
+            }
+            return j;
+          });
+        });
       }
       function fbFetch(path, method, val) {
         return fbToken().then(function (token) {
@@ -1153,19 +1227,8 @@
         });
       });
       var loginEl = document.getElementById('adminLogin');
-      var authUser = null;
-      if (fbAuth) {
-        try {
-          fbAuth.onAuthStateChanged(function (u) {
-            authUser = u || null;
-            /* Signed-in admin session: persist any restored built-in
-               products (e.g. Potol) back into Firebase for good. */
-            if (authUser && catalogueNeedsSave) { catalogueNeedsSave = false; saveProducts(); }
-          });
-        } catch (e) {}
-      }
+      var authUser = authSession ? { email: authSession.email } : null;
       function openLogin() {
-        if (fbAuth && fbAuth.currentUser) authUser = fbAuth.currentUser;
         if (authUser) { openAdmin(); return; }
         document.getElementById('aloginErr').textContent = '';
         document.getElementById('apass').value = '';
@@ -1180,13 +1243,19 @@
         var err = document.getElementById('aloginErr');
         var email = document.getElementById('aemail').value.trim();
         var pass = document.getElementById('apass').value;
-        if (!fbAuth) { err.textContent = 'লগইন সিস্টেম লোড হয়নি — ইন্টারনেট সংযোগ দেখে পেজটি রিফ্রেশ করুন।'; return; }
         if (!email || !pass) { err.textContent = 'ইমেইল ও পাসওয়ার্ড দুটোই দিন।'; return; }
         var btn = document.getElementById('aloginBtn');
         btn.disabled = true;
         btn.textContent = 'লগইন হচ্ছে…';
-        fbAuth.signInWithEmailAndPassword(email, pass).then(function (cred) {
-          authUser = cred.user;
+        fbSignIn(email, pass).then(function (res) {
+          authSession = {
+            email: res.email || email,
+            idToken: res.idToken,
+            refreshToken: res.refreshToken || '',
+            exp: Date.now() + (parseInt(res.expiresIn, 10) || 3600) * 1000
+          };
+          authUser = { email: authSession.email };
+          persistSession();
           btn.disabled = false;
           btn.textContent = 'লগইন করুন';
           closeLogin();
@@ -1194,12 +1263,13 @@
         }).catch(function (e2) {
           btn.disabled = false;
           btn.textContent = 'লগইন করুন';
-          var code = (e2 && e2.code) || '';
-          if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') err.textContent = 'Firebase-এ Email/Password লগইন এখনো চালু করা হয়নি — নিচের একবারের সেটআপ ধাপগুলো করুন।';
-          else if (code === 'auth/user-not-found') err.textContent = 'এই ইমেইলে কোনো অ্যাডমিন অ্যাকাউন্ট নেই — আগে Firebase Console-এ অ্যাকাউন্ট তৈরি করুন (নিচের ধাপ দেখুন)।';
-          else if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') err.textContent = 'ইমেইল বা পাসওয়ার্ড মিলছে না — আবার চেষ্টা করুন।';
-          else if (code === 'auth/invalid-email') err.textContent = 'ইমেইল ঠিকমতো লিখুন।';
-          else if (code === 'auth/too-many-requests') err.textContent = 'অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+          var code = (e2 && e2.fbCode) || '';
+          if (code === 'OPERATION_NOT_ALLOWED') err.textContent = 'Firebase-এ Email/Password লগইন এখনো চালু করা হয়নি — নিচের একবারের সেটআপ ধাপগুলো করুন।';
+          else if (code === 'EMAIL_NOT_FOUND') err.textContent = 'এই ইমেইলে কোনো অ্যাডমিন অ্যাকাউন্ট নেই — আগে Firebase Console-এ অ্যাকাউন্ট তৈরি করুন (নিচের ধাপ দেখুন)।';
+          else if (code === 'INVALID_PASSWORD' || code === 'INVALID_LOGIN_CREDENTIALS') err.textContent = 'ইমেইল বা পাসওয়ার্ড মিলছে না — আবার চেষ্টা করুন।';
+          else if (code === 'INVALID_EMAIL') err.textContent = 'ইমেইল ঠিকমতো লিখুন।';
+          else if (code === 'USER_DISABLED') err.textContent = 'এই অ্যাডমিন অ্যাকাউন্টটি বন্ধ করা আছে — Firebase Console-এ দেখুন।';
+          else if (code === 'TOO_MANY_ATTEMPTS_TRY_LATER') err.textContent = 'অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।';
           else err.textContent = 'লগইন হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
         });
       });
@@ -1207,6 +1277,7 @@
       /* ---------------- admin panel ---------------- */
       var adminView = document.getElementById('adminView');
       function openAdmin() {
+        setAdminViewFlag(true);
         document.body.classList.add('admin-on');
         adminView.hidden = false;
         document.getElementById('adminWho').textContent = authUser ? authUser.email : '';
@@ -1216,17 +1287,27 @@
         window.scrollTo({ top: 0 });
       }
       document.getElementById('adminExit').addEventListener('click', function () {
+        setAdminViewFlag(false);
         document.body.classList.remove('admin-on');
         adminView.hidden = true;
         window.scrollTo({ top: 0 });
       });
       document.getElementById('adminLogout').addEventListener('click', function () {
-        if (fbAuth) fbAuth.signOut().catch(function () {});
+        authSession = null;
+        tokenRefresh = null;
         authUser = null;
+        persistSession();
+        setAdminViewFlag(false);
         document.body.classList.remove('admin-on');
         adminView.hidden = true;
         window.scrollTo({ top: 0 });
       });
+      /* Reload while in the admin panel: restore the panel straight
+         away from the saved session — no website flash, no login
+         prompt. The token is refreshed by fbToken() on first use;
+         if the saved session is no longer valid, enquiries simply
+         fail to load and the admin can log out and sign in again. */
+      if (authUser && wasAdminOpen()) openAdmin();
       document.querySelectorAll('[data-atab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('[data-atab]').forEach(function (b) { b.classList.toggle('active', b === btn); });
