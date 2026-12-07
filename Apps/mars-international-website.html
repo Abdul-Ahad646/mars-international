@@ -1107,11 +1107,34 @@
       renderSite();
 
       /* Load the shared catalogue from Firebase; seed it with the
-         built-in defaults on first run (empty database). */
+         built-in defaults on first run (empty database). The built-in
+         catalogue is the guaranteed baseline — all 13 products must
+         always appear on the website and in the admin panel. If the
+         database copy is missing any built-in product (as happened
+         to Pointed Gourd / Potol), it is restored here in its original
+         position, and the healed list is written back to Firebase as
+         soon as a signed-in admin session makes the write allowed. */
+      var BUILTIN_PRODUCTS = DB.products.slice();
+      var catalogueNeedsSave = false;
+      function mergeBuiltins(remote) {
+        var byId = {};
+        remote.forEach(function (p) { if (p && p.id) byId[p.id] = p; });
+        var merged = [], restored = false;
+        BUILTIN_PRODUCTS.forEach(function (b) {
+          if (byId[b.id]) { merged.push(byId[b.id]); delete byId[b.id]; }
+          else { merged.push(b); restored = true; }
+        });
+        remote.forEach(function (p) { if (p && p.id && byId[p.id]) merged.push(p); });
+        return { list: merged, restored: restored };
+      }
       (function loadFromFirebase() {
         Promise.all([fbFetch('products'), fbFetch('certificates'), fbFetch('markets')]).then(function (res) {
           var p = fbToArray(res[0]), c = fbToArray(res[1]), m = fbToArray(res[2]);
-          if (p && p.length) DB.products = p; else saveProducts();
+          if (p && p.length) {
+            var mg = mergeBuiltins(p);
+            DB.products = mg.list;
+            if (mg.restored) { catalogueNeedsSave = true; saveProducts(); }
+          } else saveProducts();
           if (c && c.length) DB.certs = c; else saveCerts();
           if (m && m.length) DB.markets = m; else saveMarkets();
           renderSite();
@@ -1132,7 +1155,14 @@
       var loginEl = document.getElementById('adminLogin');
       var authUser = null;
       if (fbAuth) {
-        try { fbAuth.onAuthStateChanged(function (u) { authUser = u || null; }); } catch (e) {}
+        try {
+          fbAuth.onAuthStateChanged(function (u) {
+            authUser = u || null;
+            /* Signed-in admin session: persist any restored built-in
+               products (e.g. Potol) back into Firebase for good. */
+            if (authUser && catalogueNeedsSave) { catalogueNeedsSave = false; saveProducts(); }
+          });
+        } catch (e) {}
       }
       function openLogin() {
         if (fbAuth && fbAuth.currentUser) authUser = fbAuth.currentUser;
@@ -1180,6 +1210,7 @@
         document.body.classList.add('admin-on');
         adminView.hidden = false;
         document.getElementById('adminWho').textContent = authUser ? authUser.email : '';
+        if (catalogueNeedsSave) { catalogueNeedsSave = false; saveProducts(); }
         renderAdmin();
         loadEnquiries();
         window.scrollTo({ top: 0 });
