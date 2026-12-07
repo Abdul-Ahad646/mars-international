@@ -475,6 +475,12 @@
       .qok{display:none;margin-top:16px;background:#e3f2df;color:#1d6423;border:1px solid #bfe0b4;border-radius:11px;padding:14px 16px;font-size:.92rem;font-weight:600}
       .qok.show{display:block}
       @media (prefers-color-scheme: dark){.qok{background:#17351d;color:#9fd98f;border-color:#2c5a33}.pill.seen{background:#17351d;color:#9fd98f}}
+      .asetup{margin-top:18px;text-align:left;border-top:1px solid var(--line);padding-top:14px}
+      .asetup summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--green-700);min-height:32px}
+      .asetup-body{font-size:.88rem;color:var(--ink-soft);margin-top:8px}
+      .asetup-body ol{margin:8px 0;padding-left:20px;display:grid;gap:6px}
+      .steps-list{margin:10px 0;padding-left:20px;display:grid;gap:6px;font-size:.94rem}
+      .rules-box{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px 16px;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow:auto;margin:12px 0 4px;text-align:left}
 
       @media (prefers-reduced-motion: reduce){
         *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -822,16 +828,28 @@
       <div class="alogin-card">
         <img src="data:image/webp;base64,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" alt="" />
         <h3 class="bn" id="aloginTitle">অ্যাডমিন লগইন</h3>
-        <p class="hint bn" id="aloginHint">চালিয়ে যেতে পাসওয়ার্ড দিন।</p>
+        <p class="hint bn" id="aloginHint">আপনার অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
         <form id="aloginForm">
+          <div class="field"><label class="bn" for="aemail">অ্যাডমিন ইমেইল</label><input id="aemail" type="email" autocomplete="username" value="bdmarsinternational@gmail.com" /></div>
           <div class="field"><label class="bn" for="apass">পাসওয়ার্ড</label><input id="apass" type="password" autocomplete="current-password" /></div>
-          <div class="field" id="apass2Wrap" hidden><label class="bn" for="apass2">পাসওয়ার্ড আবার লিখুন</label><input id="apass2" type="password" autocomplete="new-password" /></div>
           <p class="aerr bn" id="aloginErr" aria-live="polite"></p>
           <div class="row-btns">
             <button class="btn btn-green bn" type="submit" id="aloginBtn" style="width:100%">লগইন করুন</button>
             <button class="btn btn-plain bn" type="button" id="aloginCancel" style="width:100%">বাতিল</button>
           </div>
         </form>
+        <details class="asetup">
+          <summary class="bn">প্রথমবার? একবারের সেটআপ ধাপগুলো দেখুন</summary>
+          <div class="asetup-body bn">
+            <p>লগইন হয় Firebase অ্যাকাউন্ট দিয়ে। একবারই করতে হবে:</p>
+            <ol>
+              <li>Firebase Console খুলুন → বাম মেনু থেকে <b>Authentication</b> → <b>Sign-in method</b> → <b>Email/Password</b> চালু (Enable) করুন।</li>
+              <li>তারপর <b>Authentication → Users → Add user</b>-এ এই ইমেইল আর নিজের পছন্দের পাসওয়ার্ড দিয়ে অ্যাডমিন অ্যাকাউন্ট তৈরি করুন — সেই পাসওয়ার্ড দিয়েই এখানে লগইন করবেন।</li>
+              <li>এনকোয়ারি প্যানেলে দেখতে হলে <b>Realtime Database → Rules</b>-এ অ্যাডমিন প্যানেলের "এনকোয়ারি" ট্যাবে দেওয়া নিয়মগুলো বসিয়ে Publish করুন।</li>
+            </ol>
+            <p><a href="https://console.firebase.google.com/project/mars-international-dd14d/overview" target="_blank" rel="noopener">Firebase Console খুলুন</a></p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -840,7 +858,11 @@
       <div class="wrap">
         <div class="admin-bar">
           <h2>MARS অ্যাডমিন প্যানেল</h2>
-          <button class="btn btn-gold" type="button" id="adminExit">ওয়েবসাইটে ফিরুন</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <span id="adminWho" style="font-size:.88rem;color:var(--ink-soft)"></span>
+            <button class="btn btn-plain" type="button" id="adminLogout">লগআউট</button>
+            <button class="btn btn-gold" type="button" id="adminExit">ওয়েবসাইটে ফিরুন</button>
+          </div>
         </div>
         <div class="atabs" role="tablist" aria-label="অ্যাডমিন বিভাগ">
           <button type="button" data-atab="dash" class="active">সারসংক্ষেপ</button>
@@ -858,15 +880,37 @@
             <div class="astat"><b id="stCert">0</b><span>সার্টিফিকেট</span></div>
             <div class="astat"><b id="stMkt">0</b><span>বাজার / দেশ</span></div>
           </div>
-          <p style="margin-top:18px;color:var(--ink-soft);font-size:.94rem">ক্রেতারা ওয়েবসাইটের ফর্ম থেকে এনকোয়ারি পাঠালেই তা Firebase ডাটাবেসে জমা হবে — Gmail-এ যাবে না। পণ্য, সার্টিফিকেট বা বাজার যোগ/বদল/মুছে দিলে তা Firebase-এ সেভ হয়ে সব ভিজিটরের ওয়েবসাইটে বদলে যাবে।</p>
+          <p style="margin-top:18px;color:var(--ink-soft);font-size:.94rem">ক্রেতারা ওয়েবসাইটের ফর্ম থেকে এনকোয়ারি পাঠালেই তা Firebase ডাটাবেসে জমা হয়ে এই প্যানেলের "এনকোয়ারি" ট্যাবেই দেখা যাবে — Gmail-এ যাবে না। পণ্য, সার্টিফিকেট বা বাজার যোগ/বদল/মুছে দিলে তা Firebase-এ সেভ হয়ে সব ভিজিটরের ওয়েবসাইটে সঙ্গে সঙ্গে বদলে যাবে।</p>
         </div>
 
         <div class="apane" id="atab-enq" hidden>
-          <div class="aitem" style="border-style:dashed">
-            <h4>এনকোয়ারি Firebase-এ জমা হয়</h4>
-            <p>ক্রেতাদের সব এনকোয়ারি Firebase ডাটাবেসে সেভ হয় — Gmail-এ যায় না। নিরাপত্তার জন্য ওয়েবসাইট থেকে এনকোয়ারির তালিকা পড়া যায় না, তাই পুরো তালিকা দেখতে Firebase Console-এর Data viewer ব্যবহার করুন:</p>
-            <div class="a-btns"><a class="a-btn" href="https://console.firebase.google.com/project/mars-international-dd14d/database/mars-international-dd14d-default-rtdb/data" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Firebase Console-এ এনকোয়ারি দেখুন</a></div>
-            <p style="margin-top:10px">নিচে শুধু এই ব্রাউজার সেশনে আসা এনকোয়ারিগুলো দেখানো হচ্ছে।</p>
+          <div class="a-btns" style="margin:0 0 16px">
+            <button class="a-btn" type="button" id="enqRefresh">আবার লোড করুন</button>
+            <span class="meta" id="enqStatus" style="align-self:center;font-size:.88rem;color:var(--ink-soft)"></span>
+          </div>
+          <div class="aitem" id="enqSetup" hidden style="border-style:dashed">
+            <h4>এনকোয়ারি দেখতে একবারের সেটআপ বাকি আছে</h4>
+            <p>এনকোয়ারি ডাটাবেসে ঠিকই জমা হচ্ছে, কিন্তু Firebase-এর নিয়মে (Rules) এখনো লগইন-করা অ্যাডমিনের পড়ার অনুমতি নেই — তাই এগুলো এই প্যানেলে আসছে না। একবারই করতে হবে:</p>
+            <ol class="steps-list">
+              <li>Firebase Console খুলুন → <b>Realtime Database → Rules</b> ট্যাব।</li>
+              <li>আগের সব লেখা মুছে নিচের নিয়মগুলো হুবহু বসান (কপি বোতাম চাপলেই কপি হবে)।</li>
+              <li><b>Publish</b> চাপুন — তারপর থেকে সব এনকোয়ারি সরাসরি এই প্যানেলেই দেখা যাবে।</li>
+            </ol>
+            <pre class="rules-box" id="rulesJson">{
+  "rules": {
+    "products": { ".read": true, ".write": "auth != null" },
+    "certificates": { ".read": true, ".write": "auth != null" },
+    "markets": { ".read": true, ".write": "auth != null" },
+    "enquiries": {
+      ".read": "auth != null",
+      "$enquiry": { ".write": "auth != null || !data.exists()" }
+    }
+  }
+}</pre>
+            <div class="a-btns">
+              <button class="a-btn" type="button" id="rulesCopy">নিয়মগুলো কপি করুন</button>
+              <a class="a-btn" href="https://console.firebase.google.com/project/mars-international-dd14d/overview" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Firebase Console খুলুন</a>
+            </div>
           </div>
           <div id="enqList"></div>
         </div>
@@ -921,25 +965,49 @@
 
     <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
       /* ============================================================
          MARS dynamic data — the whole public site renders from this
          one catalogue, which is loaded from (and saved back to) the
          Firebase Realtime Database, so every visitor sees the same
          products, certificates and markets. The admin panel (logo x5)
-         edits them live. Buyer enquiries are written to Firebase —
-         never to Gmail — and, by the database rules, cannot be read
-         back from the website; the owner reads them in the Firebase
-         console data viewer. If Firebase cannot be reached, the
+         is protected by a real Firebase email/password login and edits
+         the database live. Buyer enquiries are written to Firebase —
+         never to Gmail — and the signed-in admin reads them back in
+         this panel (the database rules allow enquiry reads only for
+         the signed-in admin). If Firebase cannot be reached, the
          built-in catalogue below is shown as a fallback.
          ============================================================ */
       var FB_BASE = 'https://mars-international-dd14d-default-rtdb.asia-southeast1.firebasedatabase.app';
+      var fbAuth = null;
+      try {
+        if (window.firebase && firebase.initializeApp) {
+          firebase.initializeApp({
+            apiKey: 'AIzaSyCh5p75BqHlGuU2JjPiIWVs30Uisa_bOj4',
+            authDomain: 'mars-international-dd14d.firebaseapp.com',
+            databaseURL: FB_BASE,
+            projectId: 'mars-international-dd14d',
+            appId: '1:777004851961:web:dcd45cac162035cc967828'
+          });
+          fbAuth = firebase.auth();
+          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
+        }
+      } catch (e) { fbAuth = null; }
+      function fbToken() {
+        if (fbAuth && fbAuth.currentUser) return fbAuth.currentUser.getIdToken().catch(function () { return null; });
+        return Promise.resolve(null);
+      }
       function fbFetch(path, method, val) {
-        var opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
-        if (val !== undefined) opts.body = JSON.stringify(val);
-        return fetch(FB_BASE + '/' + path + '.json', opts).then(function (r) {
-          if (!r.ok) throw new Error('Firebase ' + r.status);
-          return r.json();
+        return fbToken().then(function (token) {
+          var opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
+          if (val !== undefined) opts.body = JSON.stringify(val);
+          var url = FB_BASE + '/' + path + '.json' + (token ? '?auth=' + encodeURIComponent(token) : '');
+          return fetch(url, opts).then(function (r) {
+            if (!r.ok) throw new Error('Firebase ' + r.status);
+            return r.json();
+          });
         });
       }
       function fbToArray(v) {
@@ -984,8 +1052,6 @@
         markets: ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Oman', 'Kuwait', 'United Kingdom', 'Italy', 'Malaysia', 'Singapore'],
         enquiries: []
       };
-      var adminPass = null; // set on first admin login, kept for this session only
-
       function esc(t) {
         return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
@@ -1034,8 +1100,8 @@
       }
       function updateStats() {
         var stats = document.querySelectorAll('[data-count]');
-        if (stats[1]) stats[1].setAttribute('data-count', DB.certs.length);
-        if (stats[2]) stats[2].setAttribute('data-count', DB.markets.length);
+        if (stats[1]) { stats[1].setAttribute('data-count', DB.certs.length); if (stats[1].getAttribute('data-done')) stats[1].textContent = DB.certs.length; }
+        if (stats[2]) { stats[2].setAttribute('data-count', DB.markets.length); if (stats[2].getAttribute('data-done')) stats[2].textContent = DB.markets.length; }
       }
       function renderSite() { renderMarquee(); renderProducts(); renderCerts(); renderMarkets(); renderProductOptions(); updateStats(); }
       renderSite();
@@ -1064,15 +1130,15 @@
         });
       });
       var loginEl = document.getElementById('adminLogin');
+      var authUser = null;
+      if (fbAuth) {
+        try { fbAuth.onAuthStateChanged(function (u) { authUser = u || null; }); } catch (e) {}
+      }
       function openLogin() {
-        var setup = !adminPass;
-        document.getElementById('aloginTitle').textContent = setup ? 'অ্যাডমিন পাসওয়ার্ড তৈরি করুন' : 'অ্যাডমিন লগইন';
-        document.getElementById('aloginHint').textContent = setup ? 'প্রথমবার — নিজের পছন্দের একটি পাসওয়ার্ড দিন। এই পাসওয়ার্ড দিয়েই পরে লগইন করবেন।' : 'চালিয়ে যেতে পাসওয়ার্ড দিন।';
-        document.getElementById('apass2Wrap').hidden = !setup;
-        document.getElementById('aloginBtn').textContent = setup ? 'পাসওয়ার্ড সেট করে ঢুকুন' : 'লগইন করুন';
+        if (fbAuth && fbAuth.currentUser) authUser = fbAuth.currentUser;
+        if (authUser) { openAdmin(); return; }
         document.getElementById('aloginErr').textContent = '';
         document.getElementById('apass').value = '';
-        document.getElementById('apass2').value = '';
         loginEl.hidden = false;
         setTimeout(function () { document.getElementById('apass').focus(); }, 60);
       }
@@ -1081,18 +1147,31 @@
       loginEl.addEventListener('click', function (e) { if (e.target === loginEl) closeLogin(); });
       document.getElementById('aloginForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        var p1 = document.getElementById('apass').value;
         var err = document.getElementById('aloginErr');
-        if (!adminPass) {
-          var p2 = document.getElementById('apass2').value;
-          if (p1.length < 4) { err.textContent = 'পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।'; return; }
-          if (p1 !== p2) { err.textContent = 'দুইবার দেওয়া পাসওয়ার্ড মিলছে না।'; return; }
-          adminPass = p1;
-        } else if (p1 !== adminPass) {
-          err.textContent = 'পাসওয়ার্ড মিলছে না — আবার চেষ্টা করুন।'; return;
-        }
-        closeLogin();
-        openAdmin();
+        var email = document.getElementById('aemail').value.trim();
+        var pass = document.getElementById('apass').value;
+        if (!fbAuth) { err.textContent = 'লগইন সিস্টেম লোড হয়নি — ইন্টারনেট সংযোগ দেখে পেজটি রিফ্রেশ করুন।'; return; }
+        if (!email || !pass) { err.textContent = 'ইমেইল ও পাসওয়ার্ড দুটোই দিন।'; return; }
+        var btn = document.getElementById('aloginBtn');
+        btn.disabled = true;
+        btn.textContent = 'লগইন হচ্ছে…';
+        fbAuth.signInWithEmailAndPassword(email, pass).then(function (cred) {
+          authUser = cred.user;
+          btn.disabled = false;
+          btn.textContent = 'লগইন করুন';
+          closeLogin();
+          openAdmin();
+        }).catch(function (e2) {
+          btn.disabled = false;
+          btn.textContent = 'লগইন করুন';
+          var code = (e2 && e2.code) || '';
+          if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') err.textContent = 'Firebase-এ Email/Password লগইন এখনো চালু করা হয়নি — নিচের একবারের সেটআপ ধাপগুলো করুন।';
+          else if (code === 'auth/user-not-found') err.textContent = 'এই ইমেইলে কোনো অ্যাডমিন অ্যাকাউন্ট নেই — আগে Firebase Console-এ অ্যাকাউন্ট তৈরি করুন (নিচের ধাপ দেখুন)।';
+          else if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') err.textContent = 'ইমেইল বা পাসওয়ার্ড মিলছে না — আবার চেষ্টা করুন।';
+          else if (code === 'auth/invalid-email') err.textContent = 'ইমেইল ঠিকমতো লিখুন।';
+          else if (code === 'auth/too-many-requests') err.textContent = 'অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+          else err.textContent = 'লগইন হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+        });
       });
 
       /* ---------------- admin panel ---------------- */
@@ -1100,10 +1179,19 @@
       function openAdmin() {
         document.body.classList.add('admin-on');
         adminView.hidden = false;
+        document.getElementById('adminWho').textContent = authUser ? authUser.email : '';
         renderAdmin();
+        loadEnquiries();
         window.scrollTo({ top: 0 });
       }
       document.getElementById('adminExit').addEventListener('click', function () {
+        document.body.classList.remove('admin-on');
+        adminView.hidden = true;
+        window.scrollTo({ top: 0 });
+      });
+      document.getElementById('adminLogout').addEventListener('click', function () {
+        if (fbAuth) fbAuth.signOut().catch(function () {});
+        authUser = null;
         document.body.classList.remove('admin-on');
         adminView.hidden = true;
         window.scrollTo({ top: 0 });
@@ -1114,6 +1202,7 @@
           ['dash', 'enq', 'prod', 'cert', 'mkt'].forEach(function (t) {
             document.getElementById('atab-' + t).hidden = t !== btn.getAttribute('data-atab');
           });
+          if (btn.getAttribute('data-atab') === 'enq') loadEnquiries();
         });
       });
       function renderAdmin() {
@@ -1128,13 +1217,48 @@
         badge.textContent = news;
         renderEnqList(); renderProdList(); renderCertList(); renderMktList();
       }
+      var enqDenied = false;
+      function loadEnquiries() {
+        if (!authUser) return;
+        fbFetch('enquiries').then(function (v) {
+          enqDenied = false;
+          document.getElementById('enqSetup').hidden = true;
+          var list = [];
+          if (v) Object.keys(v).forEach(function (k) { var x = v[k] || {}; x.id = k; list.push(x); });
+          list.sort(function (a, b) { return a.id < b.id ? 1 : -1; }); // newest first (push keys are time-ordered)
+          DB.enquiries = list;
+          document.getElementById('enqStatus').textContent = 'সর্বশেষ আপডেট: ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          renderAdmin();
+        }).catch(function () {
+          enqDenied = true;
+          document.getElementById('enqSetup').hidden = false;
+          document.getElementById('enqStatus').textContent = '';
+          renderAdmin();
+        });
+      }
+      document.getElementById('enqRefresh').addEventListener('click', loadEnquiries);
+      document.getElementById('rulesCopy').addEventListener('click', function () {
+        var btn = this;
+        var txt = document.getElementById('rulesJson').textContent;
+        function done() { btn.textContent = 'কপি হয়েছে ✓'; setTimeout(function () { btn.textContent = 'নিয়মগুলো কপি করুন'; }, 2200); }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+        else {
+          var ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+      setInterval(function () { if (!adminView.hidden && authUser) loadEnquiries(); }, 30000);
       function renderEnqList() {
         var box = document.getElementById('enqList');
         if (!DB.enquiries.length) {
-          box.innerHTML = '<p class="aempty">এই সেশনে এখনো কোনো এনকোয়ারি আসেনি। আগের সব এনকোয়ারি উপরের লিংক থেকে Firebase Console-এ দেখুন।</p>';
+          box.innerHTML = '<p class="aempty">' + (enqDenied
+            ? 'উপরের সেটআপ শেষ হলেই এখানে ডাটাবেসের সব এনকোয়ারি দেখা যাবে।'
+            : 'এখনো কোনো এনকোয়ারি আসেনি। ক্রেতা ওয়েবসাইটের ফর্ম থেকে পাঠালেই তা ডাটাবেস হয়ে এখানে দেখা যাবে।') + '</p>';
           return;
         }
-        box.innerHTML = DB.enquiries.slice().reverse().map(function (x) {
+        box.innerHTML = DB.enquiries.map(function (x) {
           var rows = [
             x.company ? 'কোম্পানি: ' + esc(x.company) : null,
             'গন্তব্য: ' + esc(x.country),
@@ -1152,14 +1276,17 @@
         }).join('');
         box.querySelectorAll('[data-enq-seen]').forEach(function (b) {
           b.addEventListener('click', function () {
-            var x = DB.enquiries.filter(function (y) { return y.id === b.getAttribute('data-enq-seen'); })[0];
-            if (x) x.seen = true;
+            var id = b.getAttribute('data-enq-seen');
+            var x = DB.enquiries.filter(function (y) { return y.id === id; })[0];
+            if (x) { x.seen = true; fbFetch('enquiries/' + id + '/seen', 'PUT', true).catch(function () {}); }
             renderAdmin();
           });
         });
         box.querySelectorAll('[data-enq-del]').forEach(function (b) {
           b.addEventListener('click', function () {
-            DB.enquiries = DB.enquiries.filter(function (y) { return y.id !== b.getAttribute('data-enq-del'); });
+            var id = b.getAttribute('data-enq-del');
+            DB.enquiries = DB.enquiries.filter(function (y) { return y.id !== id; });
+            fbFetch('enquiries/' + id, 'DELETE').catch(function () {});
             renderAdmin();
           });
         });
@@ -1293,14 +1420,15 @@
       });
 
       /* Enquiries from the public form are written to Firebase
-         (write-only by the database rules — never to Gmail). The
-         returned promise resolves only when Firebase has stored it. */
+         (never to Gmail). The returned promise resolves only when
+         Firebase has stored it; the record's database key becomes
+         its id, and the signed-in admin reads it back in the panel. */
       window.MARS = {
         addEnquiry: function (data) {
-          data.id = 'e' + Date.now();
           data.seen = false;
-          return fbFetch('enquiries', 'POST', data).then(function () {
-            DB.enquiries.push(data);
+          return fbFetch('enquiries', 'POST', data).then(function (res) {
+            data.id = (res && res.name) || ('e' + Date.now());
+            DB.enquiries.unshift(data);
             if (!document.getElementById('adminView').hidden) renderAdmin();
           });
         },
@@ -1352,7 +1480,7 @@
               if (!start) start = ts;
               var p = Math.min((ts - start) / 1300, 1);
               el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-              if (p < 1) requestAnimationFrame(tick);
+              if (p < 1) requestAnimationFrame(tick); else el.setAttribute('data-done', '1');
             }
             requestAnimationFrame(tick);
           });
