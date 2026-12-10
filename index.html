@@ -342,6 +342,56 @@
       .guide-note{margin-top:28px;font-size:.85rem;color:var(--ink-soft);line-height:1.6;max-width:820px}
       .guide-note a{color:var(--green-700);font-weight:600}
 
+      /* ---------- export statistics ---------- */
+      .stats-sec{background:var(--bg-soft)}
+      .stats-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+      .stats-pills{display:flex;flex-wrap:wrap;gap:8px}
+      .stats-pills button{
+        font-family:"Sora",sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:10px 18px;min-height:44px;transition:background .2s ease,color .2s ease,border-color .2s ease;
+      }
+      .stats-pills button:hover{border-color:var(--green-500)}
+      .stats-pills button.active{background:var(--green-900);color:#fff;border-color:var(--green-900)}
+      .stats-year{display:flex;flex-direction:column;gap:6px}
+      .stats-year label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+      .stats-year select{
+        font-family:"Sora",sans-serif;font-weight:700;font-size:1rem;color:var(--ink);
+        background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+        padding:10px 38px 10px 14px;min-height:44px;cursor:pointer;
+      }
+      .stats-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+      @media (max-width:900px){.stats-grid{grid-template-columns:1fr}}
+      .stats-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:0 10px 26px -18px rgba(7,48,31,.3)}
+      .stats-panel h3{font-size:1.08rem;font-weight:700;margin-bottom:4px}
+      .stats-panel .sub{font-size:.88rem;color:var(--ink-soft);margin-bottom:20px}
+      .stats-panel .sub b{color:var(--ink)}
+      .bar-row{margin-bottom:15px}
+      .bar-row:last-child{margin-bottom:0}
+      .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+      .bar-top .cname{font-weight:600;font-size:.94rem}
+      .bar-top .cval{font-family:"Sora",sans-serif;font-weight:700;font-size:.94rem;white-space:nowrap}
+      .bar-top .cval small{font-weight:600;color:var(--ink-soft);font-size:.78rem}
+      .bar-track{height:12px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+      .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-700),var(--green-500));transition:width .7s cubic-bezier(.2,.7,.2,1)}
+      .bar-fill.top{background:var(--mars)}
+      @media (prefers-reduced-motion: reduce){.bar-fill{transition:none}}
+      .trend{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:8px}
+      .trend .tcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+      .trend .tval{font-family:"Sora",sans-serif;font-weight:700;font-size:.8rem;white-space:nowrap}
+      .trend .tbar{width:100%;max-width:52px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--green-500),var(--green-700));min-height:4px}
+      .trend .tcol.sel .tbar{background:var(--gold)}
+      .trend .tyear{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+      .trend .tcol.sel .tyear{color:var(--ink);font-weight:700}
+      .stats-table-wrap{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:0 10px 26px -18px rgba(7,48,31,.3)}
+      .stats-table-wrap h3{font-size:1.08rem;font-weight:700;margin-bottom:14px}
+      table.stats-table{width:100%;border-collapse:collapse;font-size:.92rem}
+      table.stats-table th{font-family:"Sora",sans-serif;text-align:left;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:8px 10px;border-bottom:2px solid var(--line)}
+      table.stats-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+      table.stats-table td.num,table.stats-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+      table.stats-table tr:last-child td{border-bottom:0}
+      .stats-empty{color:var(--ink-soft);font-size:.95rem;padding:8px 0}
+
       /* ---------- contact ---------- */
       .contact{background:var(--green-950);color:#eaf5e9}
       .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:50px}
@@ -572,6 +622,7 @@
           <a href="#quality">Quality</a>
           <a href="#certificates">Certificates</a>
           <a href="#process">Process</a>
+          <a href="#statistics">Statistics</a>
           <a href="#contact">Contact</a>
         </nav>
         <a class="btn btn-gold" href="#contact">Request a Quote</a>
@@ -786,6 +837,41 @@
         </div>
       </section>
 
+      <!-- ================= EXPORT STATISTICS ================= -->
+      <section id="statistics" class="stats-sec">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="kicker">Export Statistics</span>
+            <h2>What Bangladesh exports, where it goes — year by year</h2>
+            <p>Bangladesh's total exports — the whole country's shipments, in tonnes, by product, destination country and year. Pick a product and a year to see its destinations — the largest destination is shown in red — and how its national total has moved from year to year.</p>
+          </div>
+          <div class="stats-controls rv">
+            <div class="stats-pills" id="statsPills" role="group" aria-label="Choose a product"></div>
+            <div class="stats-year">
+              <label for="statsYear">Year</label>
+              <select id="statsYear"></select>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stats-panel rv">
+              <h3 id="statsChartTitle">Exports by destination</h3>
+              <p class="sub" id="statsChartSub"></p>
+              <div id="statsChart"></div>
+            </div>
+            <div class="stats-panel rv rv-d1">
+              <h3 id="statsTrendTitle">Total by year</h3>
+              <p class="sub">All destinations combined, in tonnes.</p>
+              <div class="trend" id="statsTrend"></div>
+            </div>
+          </div>
+          <div class="stats-table-wrap rv">
+            <h3>The full figures</h3>
+            <div id="statsTable"></div>
+          </div>
+          <p class="guide-note">Figures are compiled from EPB export statistics, Department of Agricultural Extension (DAE) reporting and trade press as of December 2026 — sources: <a href="https://www.bayxbengal.com/industry/vegetable-export-bangladesh" target="_blank" rel="noopener">EPB data via Bay X Bengal</a>, <a href="https://www.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://www.tbsnews.net/bangladesh/jackfruit-mangos-maiden-sea-travel-water-routes-open-new-export-windows-1240606" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/BGD/product/070200" target="_blank" rel="noopener">WITS / UN Comtrade</a>. Most vegetables travel in mixed consignments, so official statistics do not publish a country split for every product and every year — the table shows the product-by-country figures that are on record.</p>
+        </div>
+      </section>
+
       <!-- ================= FAQ ================= -->
       <section id="faq" style="padding-top:0">
         <div class="wrap">
@@ -976,6 +1062,7 @@
           <button type="button" data-atab="prod">পণ্য</button>
           <button type="button" data-atab="cert">সার্টিফিকেট</button>
           <button type="button" data-atab="mkt">বাজার / দেশ</button>
+          <button type="button" data-atab="stats">পরিসংখ্যান</button>
         </div>
 
         <div class="apane" id="atab-dash">
@@ -985,6 +1072,7 @@
             <div class="astat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><div><b id="stProd">0</b><span>পণ্য</span></div></div>
             <div class="astat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><b id="stCert">0</b><span>সার্টিফিকেট</span></div></div>
             <div class="astat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><div><b id="stMkt">0</b><span>বাজার / দেশ</span></div></div>
+            <div class="astat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 14v3"/><path d="M12 9v8"/><path d="M17 5v12"/></svg></span><div><b id="stStats">0</b><span>পরিসংখ্যানের সারি</span></div></div>
           </div>
           <p style="margin-top:18px;color:var(--ink-soft);font-size:.94rem">ক্রেতারা ওয়েবসাইটের ফর্ম থেকে এনকোয়ারি পাঠালেই তা Firebase ডাটাবেসে জমা হয়ে এই প্যানেলের "এনকোয়ারি" ট্যাবেই দেখা যাবে — Gmail-এ যাবে না। পণ্য, সার্টিফিকেট বা বাজার যোগ/বদল/মুছে দিলে তা Firebase-এ সেভ হয়ে সব ভিজিটরের ওয়েবসাইটে সঙ্গে সঙ্গে বদলে যাবে।</p>
         </div>
@@ -1007,6 +1095,7 @@
     "products": { ".read": true, ".write": "auth != null" },
     "certificates": { ".read": true, ".write": "auth != null" },
     "markets": { ".read": true, ".write": "auth != null" },
+    "exportStats": { ".read": true, ".write": "auth != null" },
     "enquiries": {
       ".read": "auth != null",
       "$enquiry": { ".write": "auth != null || !data.exists()" }
@@ -1081,6 +1170,27 @@
             </div>
           </form>
           <div id="mktList"></div>
+        </div>
+
+        <div class="apane" id="atab-stats" hidden>
+          <p style="margin:0 0 16px;color:var(--ink-soft);font-size:.92rem">এখানে বসানো প্রতিটি সারি (পণ্য · সাল · দেশ · টন) ওয়েবসাইটের "Export Statistics" অংশে সঙ্গে সঙ্গে দেখা যাবে। সেভ ব্যর্থ হলে একবার "এনকোয়ারি" ট্যাবের সেটআপ বাক্সের নিয়মগুলো Firebase-এ বসানো আছে কিনা দেখুন — ওই নিয়মেই পরিসংখ্যানের অনুমতি যোগ করা আছে।</p>
+          <form class="aform" id="statsForm">
+            <h4 id="sfFormTitle">নতুন পরিসংখ্যানের সারি যোগ করুন</h4>
+            <input type="hidden" id="sfIdx" />
+            <div class="frow">
+              <div class="field"><label for="sfProduct">পণ্যের নাম (English) *</label><input id="sfProduct" type="text" list="sfProductList" placeholder="e.g. Potato" required /><datalist id="sfProductList"></datalist></div>
+              <div class="field"><label for="sfYear">সাল *</label><input id="sfYear" type="number" min="1990" max="2100" step="1" placeholder="e.g. 2025" required /></div>
+            </div>
+            <div class="frow">
+              <div class="field"><label for="sfCountry">গন্তব্য দেশ (English) *</label><input id="sfCountry" type="text" placeholder="e.g. Malaysia" required /></div>
+              <div class="field"><label for="sfTonnes">পরিমাণ (টন) *</label><input id="sfTonnes" type="number" min="0" step="any" placeholder="e.g. 10000" required /></div>
+            </div>
+            <div class="a-btns">
+              <button class="btn btn-green" type="submit" id="sfSave">যোগ করুন</button>
+              <button class="a-btn" type="button" id="sfCancel" hidden>সম্পাদনা বাতিল</button>
+            </div>
+          </form>
+          <div id="statsList"></div>
         </div>
       </div>
     </section>
@@ -1269,7 +1379,7 @@
          actually happened, and the per-collection dirty flags stop
          the slow first catalogue load from overwriting a change the
          admin made while it was still in flight. */
-      var dirty = { products: false, certificates: false, markets: false };
+      var dirty = { products: false, certificates: false, markets: false, stats: false };
       var remoteProductKeys = {}; /* product id -> every Firebase key holding that product (filled by fbProductsById), so a save/delete removes the copy that is actually stored */
       /* First-run seeding must not undo an admin who deliberately
          emptied a collection: once this browser has seen or saved a
@@ -1361,6 +1471,7 @@
       }
       function saveCerts() { dirty.certificates = true; markSeedDone(); return reportSave(fbFetch('certificates', 'PUT', DB.certs)); }
       function saveMarkets() { dirty.markets = true; markSeedDone(); return reportSave(fbFetch('markets', 'PUT', DB.markets)); }
+      function saveStats() { dirty.stats = true; markSeedDone(); return reportSave(fbFetch('exportStats', 'PUT', DB.stats)); }
       /* For one-off admin writes (enquiry seen / delete): show the
          same on-screen notification as a full save — success with
          the action's own wording, or the failure message — instead
@@ -1418,6 +1529,43 @@
           { name: 'Air Waybill & Cargo Insurance', desc: 'Airline cargo document with insured shipment for every dispatch.' }
         ],
         markets: ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'United Kingdom', 'Ireland', 'Italy', 'Germany', 'France', 'Sweden', 'Netherlands', 'Belgium', 'Denmark', 'Austria', 'Greece', 'Spain', 'Portugal', 'Poland', 'Switzerland', 'Malta', 'Malaysia', 'Singapore', 'Indonesia', 'Taiwan', 'Vietnam', 'Philippines', 'Hong Kong', 'China', 'Japan', 'South Korea', 'India', 'Nepal', 'Sri Lanka', 'Maldives', 'Myanmar', 'United States', 'Canada', 'Australia', 'New Zealand'],
+        /* Bangladesh's TOTAL exports by product, destination and
+           year, in tonnes — national figures, not MARS's own
+           shipments. Seeded with the owner's own starter figures
+           for potato and guava (given by him as the chart's
+           example data) and the product-by-country figures on
+           public record in the Dec 2026 research: mango 2025 by
+           country (DAE, via Daily Star / Observer), cabbage to
+           Malaysia in early 2021 (Financial Express) and tomato to
+           Malaysia in 2025 (WITS). Official statistics do not
+           publish a country split for every product and year —
+           most vegetables move in mixed consignments — so the
+           owner adds further years and products from the admin
+           panel's Statistics tab; every row is editable there. */
+        stats: [
+          { product: 'Potato', year: 2025, country: 'Malaysia', tonnes: 10000 },
+          { product: 'Potato', year: 2025, country: 'Saudi Arabia', tonnes: 6000 },
+          { product: 'Potato', year: 2026, country: 'Malaysia', tonnes: 12000 },
+          { product: 'Potato', year: 2026, country: 'Saudi Arabia', tonnes: 7000 },
+          { product: 'Guava', year: 2025, country: 'Italy', tonnes: 300 },
+          { product: 'Guava', year: 2025, country: 'Saudi Arabia', tonnes: 200 },
+          { product: 'Guava', year: 2026, country: 'Italy', tonnes: 350 },
+          { product: 'Guava', year: 2026, country: 'Saudi Arabia', tonnes: 150 },
+          { product: 'Mango', year: 2025, country: 'United Kingdom', tonnes: 686 },
+          { product: 'Mango', year: 2025, country: 'Saudi Arabia', tonnes: 356 },
+          { product: 'Mango', year: 2025, country: 'Italy', tonnes: 264 },
+          { product: 'Mango', year: 2025, country: 'Kuwait', tonnes: 167 },
+          { product: 'Mango', year: 2025, country: 'Qatar', tonnes: 163 },
+          { product: 'Mango', year: 2025, country: 'United Arab Emirates', tonnes: 150 },
+          { product: 'Mango', year: 2025, country: 'Germany', tonnes: 60 },
+          { product: 'Mango', year: 2025, country: 'Bahrain', tonnes: 55 },
+          { product: 'Mango', year: 2025, country: 'Sweden', tonnes: 50 },
+          { product: 'Mango', year: 2025, country: 'Singapore', tonnes: 47 },
+          { product: 'Mango', year: 2025, country: 'Canada', tonnes: 45 },
+          { product: 'Mango', year: 2025, country: 'France', tonnes: 40 },
+          { product: 'Cabbage', year: 2021, country: 'Malaysia', tonnes: 5000 },
+          { product: 'Tomato', year: 2025, country: 'Malaysia', tonnes: 156 }
+        ],
         enquiries: []
       };
       /* The built-in catalogue, kept as its own frozen copy from
@@ -1500,6 +1648,87 @@
           return '<span class="market"><i></i>' + esc(m) + '</span>';
         }).join('');
       }
+      /* ---- export statistics (public chart) ----
+         Renders DB.stats: one row per product × year × country.
+         Product pills and the year dropdown are built from the
+         data itself, so rows the admin adds (any product, any
+         year) appear here with no code change. */
+      var statsProduct = '', statsYear = '';
+      function fmtTonnes(n) {
+        return (Math.round(n * 10) / 10).toLocaleString('en-US');
+      }
+      function statsProducts() {
+        var totals = {}, order = [];
+        DB.stats.forEach(function (r) {
+          if (!(r.product in totals)) { totals[r.product] = 0; order.push(r.product); }
+          totals[r.product] += Number(r.tonnes) || 0;
+        });
+        return order.sort(function (a, b) { return totals[b] - totals[a]; });
+      }
+      function renderStats() {
+        var pills = document.getElementById('statsPills');
+        var yearSel = document.getElementById('statsYear');
+        var chart = document.getElementById('statsChart');
+        var trend = document.getElementById('statsTrend');
+        var table = document.getElementById('statsTable');
+        if (!pills || !yearSel || !chart || !trend || !table) return;
+        var prods = statsProducts();
+        if (!prods.length) {
+          pills.innerHTML = ''; yearSel.innerHTML = '';
+          chart.innerHTML = '<p class="stats-empty">No export figures are on record yet.</p>';
+          trend.innerHTML = ''; table.innerHTML = '<p class="stats-empty">No export figures are on record yet.</p>';
+          document.getElementById('statsChartSub').textContent = '';
+          return;
+        }
+        if (prods.indexOf(statsProduct) === -1) statsProduct = prods[0];
+        pills.innerHTML = prods.map(function (p) {
+          return '<button type="button" data-stats-product="' + esc(p) + '"' + (p === statsProduct ? ' class="active"' : '') + '>' + esc(p) + '</button>';
+        }).join('');
+        pills.querySelectorAll('[data-stats-product]').forEach(function (b) {
+          b.addEventListener('click', function () { statsProduct = b.getAttribute('data-stats-product'); statsYear = ''; renderStats(); });
+        });
+        var years = [];
+        DB.stats.forEach(function (r) { if (r.product === statsProduct && years.indexOf(r.year) === -1) years.push(r.year); });
+        years.sort(function (a, b) { return b - a; });
+        if (years.indexOf(statsYear) === -1) statsYear = years[0];
+        yearSel.innerHTML = years.map(function (y) { return '<option value="' + y + '"' + (y === statsYear ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+        var rows = DB.stats.filter(function (r) { return r.product === statsProduct && r.year === statsYear; })
+          .sort(function (a, b) { return (Number(b.tonnes) || 0) - (Number(a.tonnes) || 0); });
+        var total = rows.reduce(function (s, r) { return s + (Number(r.tonnes) || 0); }, 0);
+        var max = rows.length ? (Number(rows[0].tonnes) || 0) : 0;
+        document.getElementById('statsChartTitle').textContent = statsProduct + ' exports by destination — ' + statsYear;
+        document.getElementById('statsChartSub').innerHTML = 'Total <b>' + fmtTonnes(total) + ' tonnes</b> to ' + rows.length + (rows.length === 1 ? ' destination' : ' destinations') + ' on record.';
+        chart.innerHTML = rows.map(function (r, i) {
+          var t = Number(r.tonnes) || 0;
+          var pct = max > 0 ? Math.max(2, Math.round(t / max * 100)) : 0;
+          return '<div class="bar-row"><div class="bar-top"><span class="cname">' + esc(r.country) + '</span>'
+            + '<span class="cval">' + fmtTonnes(t) + ' <small>tonnes</small></span></div>'
+            + '<div class="bar-track"><div class="bar-fill' + (i === 0 ? ' top' : '') + '" style="width:' + pct + '%"></div></div></div>';
+        }).join('');
+        document.getElementById('statsTrendTitle').textContent = statsProduct + ' — total by year';
+        var byYear = {};
+        DB.stats.forEach(function (r) { if (r.product === statsProduct) byYear[r.year] = (byYear[r.year] || 0) + (Number(r.tonnes) || 0); });
+        var yList = Object.keys(byYear).map(Number).sort(function (a, b) { return a - b; });
+        var yMax = Math.max.apply(null, yList.map(function (y) { return byYear[y]; }).concat([0]));
+        trend.innerHTML = yList.map(function (y) {
+          var h = yMax > 0 ? Math.max(3, Math.round(byYear[y] / yMax * 100)) : 0;
+          return '<div class="tcol' + (y === statsYear ? ' sel' : '') + '"><span class="tval">' + fmtTonnes(byYear[y]) + ' t</span>'
+            + '<div class="tbar" style="height:' + h + '%"></div><span class="tyear">' + y + '</span></div>';
+        }).join('');
+        var all = DB.stats.slice().sort(function (a, b) {
+          if (a.product !== b.product) return a.product < b.product ? -1 : 1;
+          if (a.year !== b.year) return b.year - a.year;
+          return (Number(b.tonnes) || 0) - (Number(a.tonnes) || 0);
+        });
+        table.innerHTML = '<table class="stats-table"><thead><tr><th>Product</th><th>Year</th><th>Destination</th><th class="num">Tonnes</th></tr></thead><tbody>'
+          + all.map(function (r) {
+            return '<tr><td>' + esc(r.product) + '</td><td>' + esc(r.year) + '</td><td>' + esc(r.country) + '</td><td class="num">' + fmtTonnes(Number(r.tonnes) || 0) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      document.getElementById('statsYear').addEventListener('change', function () {
+        statsYear = parseInt(this.value, 10);
+        renderStats();
+      });
       function renderProductOptions() {
         var sel = document.getElementById('qProduct');
         var cur = sel.value;
@@ -1515,7 +1744,7 @@
         if (stats[1]) { stats[1].setAttribute('data-count', DB.certs.length); if (stats[1].getAttribute('data-done')) stats[1].textContent = DB.certs.length; }
         if (stats[2]) { stats[2].setAttribute('data-count', DB.markets.length); if (stats[2].getAttribute('data-done')) stats[2].textContent = DB.markets.length; }
       }
-      function renderSite() { renderMarquee(); renderProducts(); renderCerts(); renderMarkets(); renderProductOptions(); updateStats(); }
+      function renderSite() { renderMarquee(); renderProducts(); renderCerts(); renderMarkets(); renderStats(); renderProductOptions(); updateStats(); }
       renderSite();
 
       /* Load the shared catalogue from Firebase; the built-in
@@ -1547,7 +1776,7 @@
         function settle(p) {
           return p.then(function (v) { return { ok: true, v: v }; }, function () { return { ok: false, v: null }; });
         }
-        Promise.all([settle(fbFetch('products')), settle(fbFetch('certificates')), settle(fbFetch('markets'))]).then(function (res) {
+        Promise.all([settle(fbFetch('products')), settle(fbFetch('certificates')), settle(fbFetch('markets')), settle(fbFetch('exportStats'))]).then(function (res) {
           if (res[0].ok) {
             var byId = fbProductsById(res[0].v);
             if (byId) {
@@ -1571,6 +1800,11 @@
             var m = fbToArray(res[2].v);
             if (m && m.length) { markSeedDone(); if (!dirty.markets) DB.markets = m; else saveMarkets(); }
             else if (authSession && !seedDone()) saveMarkets();
+          }
+          if (res[3].ok) {
+            var s = fbToArray(res[3].v);
+            if (s && s.length) { markSeedDone(); if (!dirty.stats) DB.stats = s; else saveStats(); }
+            else if (authSession && !seedDone()) saveStats();
           }
           renderSite();
           if (!document.getElementById('adminView').hidden) renderAdmin();
@@ -1671,7 +1905,7 @@
       document.querySelectorAll('[data-atab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('[data-atab]').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          ['dash', 'enq', 'prod', 'cert', 'mkt'].forEach(function (t) {
+          ['dash', 'enq', 'prod', 'cert', 'mkt', 'stats'].forEach(function (t) {
             document.getElementById('atab-' + t).hidden = t !== btn.getAttribute('data-atab');
           });
           if (btn.getAttribute('data-atab') === 'enq') loadEnquiries();
@@ -1684,10 +1918,11 @@
         document.getElementById('stProd').textContent = DB.products.length;
         document.getElementById('stCert').textContent = DB.certs.length;
         document.getElementById('stMkt').textContent = DB.markets.length;
+        document.getElementById('stStats').textContent = DB.stats.length;
         var badge = document.getElementById('enqBadge');
         badge.hidden = news === 0;
         badge.textContent = news;
-        renderEnqList(); renderProdList(); renderCertList(); renderMktList();
+        renderEnqList(); renderProdList(); renderCertList(); renderMktList(); renderStatsList();
       }
       var enqDenied = false;
       function loadEnquiries() {
@@ -2025,6 +2260,84 @@
         renderSite(); renderAdmin();
       });
 
+      function renderStatsList() {
+        var box = document.getElementById('statsList');
+        if (!box) return;
+        var dl = document.getElementById('sfProductList');
+        if (dl) {
+          var names = {};
+          DB.products.forEach(function (p) { names[p.name] = true; });
+          DB.stats.forEach(function (r) { names[r.product] = true; });
+          dl.innerHTML = Object.keys(names).sort().map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+        }
+        if (!DB.stats.length) { box.innerHTML = '<p class="aempty">কোনো পরিসংখ্যানের সারি নেই — উপরের ফর্ম থেকে যোগ করুন।</p>'; return; }
+        var sorted = DB.stats.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
+          if (a.r.product !== b.r.product) return a.r.product < b.r.product ? -1 : 1;
+          if (a.r.year !== b.r.year) return b.r.year - a.r.year;
+          return (Number(b.r.tonnes) || 0) - (Number(a.r.tonnes) || 0);
+        });
+        box.innerHTML = sorted.map(function (x) {
+          var r = x.r;
+          return '<div class="aitem"><div class="a-top"><h4>' + esc(r.product) + ' · ' + esc(r.year) + ' · ' + esc(r.country) + '</h4>'
+            + '<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="a-btn" type="button" data-stats-edit="' + x.i + '">সম্পাদনা</button>'
+            + '<button class="a-btn danger" type="button" data-stats-del="' + x.i + '">মুছে ফেলুন</button></span></div>'
+            + '<div class="meta">' + fmtTonnes(Number(r.tonnes) || 0) + ' টন</div></div>';
+        }).join('');
+        box.querySelectorAll('[data-stats-edit]').forEach(function (b) {
+          b.addEventListener('click', function () { startEditStats(parseInt(b.getAttribute('data-stats-edit'), 10)); });
+        });
+        box.querySelectorAll('[data-stats-del]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var si = parseInt(b.getAttribute('data-stats-del'), 10);
+            var sr = DB.stats[si];
+            pendingSaveLabel = (sr ? '"' + sr.product + ' · ' + sr.year + ' · ' + sr.country + '" ' : '') + 'সারিটি মুছে ফেলা হয়েছে';
+            DB.stats.splice(si, 1);
+            resetStatsForm();
+            saveStats();
+            renderSite(); renderAdmin();
+          });
+        });
+      }
+      function resetStatsForm() {
+        document.getElementById('statsForm').reset();
+        document.getElementById('sfIdx').value = '';
+        document.getElementById('sfFormTitle').textContent = 'নতুন পরিসংখ্যানের সারি যোগ করুন';
+        document.getElementById('sfSave').textContent = 'যোগ করুন';
+        document.getElementById('sfCancel').hidden = true;
+      }
+      function startEditStats(i) {
+        var r = DB.stats[i];
+        if (!r) return;
+        document.getElementById('sfIdx').value = i;
+        document.getElementById('sfProduct').value = r.product || '';
+        document.getElementById('sfYear').value = r.year || '';
+        document.getElementById('sfCountry').value = r.country || '';
+        document.getElementById('sfTonnes').value = r.tonnes != null ? r.tonnes : '';
+        document.getElementById('sfFormTitle').textContent = 'পরিসংখ্যানের সারি সম্পাদনা করুন';
+        document.getElementById('sfSave').textContent = 'সংরক্ষণ করুন';
+        document.getElementById('sfCancel').hidden = false;
+        document.getElementById('statsForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.getElementById('sfCancel').addEventListener('click', resetStatsForm);
+      document.getElementById('statsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var rec = {
+          product: document.getElementById('sfProduct').value.trim(),
+          year: parseInt(document.getElementById('sfYear').value, 10),
+          country: document.getElementById('sfCountry').value.trim(),
+          tonnes: parseFloat(document.getElementById('sfTonnes').value)
+        };
+        if (!rec.product || !rec.country || isNaN(rec.year) || isNaN(rec.tonnes)) return;
+        var idxVal = document.getElementById('sfIdx').value;
+        var statsEdit = idxVal !== '' && !!DB.stats[parseInt(idxVal, 10)];
+        if (statsEdit) DB.stats[parseInt(idxVal, 10)] = rec;
+        else DB.stats.push(rec);
+        pendingSaveLabel = statsEdit ? 'পরিসংখ্যানের পরিবর্তন সেভ হয়েছে' : '"' + rec.product + ' · ' + rec.year + ' · ' + rec.country + '" সারি যোগ হয়েছে';
+        saveStats();
+        resetStatsForm();
+        renderSite(); renderAdmin();
+      });
+
       /* Enquiries from the public form are written to Firebase
          (never to Gmail). The returned promise resolves only when
          Firebase has stored it; the record's database key becomes
@@ -2121,7 +2434,7 @@
           }
         });
       }, { rootMargin: '-38% 0px -55% 0px' });
-      ['about', 'products', 'quality', 'certificates', 'process', 'contact'].forEach(function (id) {
+      ['about', 'products', 'quality', 'certificates', 'process', 'statistics', 'contact'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) secIO.observe(el);
       });
