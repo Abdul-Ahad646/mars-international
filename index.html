@@ -299,6 +299,9 @@
       .cert .seal svg{width:22px;height:22px}
       .cert h3{font-size:.99rem;font-weight:700;line-height:1.35}
       .cert p{font-size:.84rem;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+      .cert{flex-wrap:wrap}
+      .cert-img{display:block;flex:0 0 100%;margin-top:6px}
+      .cert-img img{width:100%;height:auto;max-height:230px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
       .cert-note{margin-top:26px;color:var(--ink-soft);font-size:.94rem;max-width:760px}
 
       /* ---------- process ---------- */
@@ -539,16 +542,17 @@
          delete. The small pill in the admin header alone was easy
          to miss while looking at the lists further down the page —
          the owner reported "no notification comes" — so every save
-         state is ALSO shown as a fixed toast in the middle of the
-         screen that cannot be overlooked. */
+         state is ALSO shown as a fixed toast in the exact centre of
+         the screen (the owner asked for centre, not a corner or the
+         bottom edge) that cannot be overlooked. */
       .toast{
-        position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);z-index:400;
+        position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% + 18px));z-index:400;
         width:max-content;max-width:min(92vw,520px);padding:14px 24px;border-radius:999px;
         font-size:1.02rem;font-weight:600;line-height:1.45;text-align:center;color:#fff;
         background:var(--green-900);box-shadow:0 20px 44px -14px rgba(7,48,31,.6);
         opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
       }
-      .toast.show{opacity:1;transform:translate(-50%,0)}
+      .toast.show{opacity:1;transform:translate(-50%,-50%)}
       .toast.ok{background:#1c6b2a}
       .toast.err{background:#a11d1d}
       @media (prefers-reduced-motion: reduce){.toast{transition:none}}
@@ -612,10 +616,10 @@
         <nav class="nav-links" id="navLinks">
           <a href="#about">About</a>
           <a href="#products">Products</a>
+          <a href="#statistics">Statistics</a>
           <a href="#quality">Quality</a>
           <a href="#certificates">Certificates</a>
           <a href="#process">Process</a>
-          <a href="#statistics">Statistics</a>
           <a href="#contact">Contact</a>
         </nav>
         <a class="btn btn-gold" href="#contact">Request a Quote</a>
@@ -704,6 +708,37 @@
             <b>No products match your search</b>
             Try a different name — or send an enquiry below and tell us what you are looking for; we source to order as well.
           </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPORT STATISTICS ================= -->
+      <section id="statistics" class="stats-sec">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="kicker">Export Statistics</span>
+            <h2>What Bangladesh exports, where it goes — year by year</h2>
+            <p>Bangladesh's total exports — the whole country's shipments, in tonnes, by product, destination country and year. Pick a product and a year to see its destinations — the largest destination is shown in red — and how its national total has moved from year to year.</p>
+          </div>
+          <div class="stats-controls rv">
+            <div class="stats-pills" id="statsPills" role="group" aria-label="Choose a product"></div>
+            <div class="stats-year">
+              <label for="statsYear">Year</label>
+              <select id="statsYear"></select>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stats-panel rv">
+              <h3 id="statsChartTitle">Exports by destination</h3>
+              <p class="sub" id="statsChartSub"></p>
+              <div id="statsChart"></div>
+            </div>
+            <div class="stats-panel rv rv-d1">
+              <h3 id="statsTrendTitle">Total by year</h3>
+              <p class="sub">All destinations combined, in tonnes.</p>
+              <div class="trend" id="statsTrend"></div>
+            </div>
+          </div>
+          <p class="guide-note">Figures are compiled from EPB export statistics, Department of Agricultural Extension (DAE) reporting and trade press as of December 2026 — sources: <a href="https://www.bayxbengal.com/industry/vegetable-export-bangladesh" target="_blank" rel="noopener">EPB data via Bay X Bengal</a>, <a href="https://www.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://www.tbsnews.net/bangladesh/jackfruit-mangos-maiden-sea-travel-water-routes-open-new-export-windows-1240606" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/BGD/product/070200" target="_blank" rel="noopener">WITS / UN Comtrade</a>. Most vegetables travel in mixed consignments, so official statistics do not publish a country split for every product and every year — the chart shows the product-by-country figures that are on record, and products listed above without figures are the ones no published country split exists for yet.</p>
         </div>
       </section>
 
@@ -827,37 +862,6 @@
             </div>
             <p class="guide-note"><strong>How to read the product cards:</strong> most Bangladeshi vegetables travel abroad in mixed consignments, so where a card says <em>“Main markets · mixed consignments”</em> those are the verified destination markets for those mixed shipments, not single-product trade figures. Cards marked <em>“Documented destinations”</em> rest on product-specific export data. Figures above are drawn from EPB export statistics and trade reporting as of December 2026 — sources: <a href="https://www.bayxbengal.com/industry/vegetable-export-bangladesh" target="_blank" rel="noopener">EPB data via Bay X Bengal</a>, <a href="https://www.tbsnews.net/bangladesh/jackfruit-mangos-maiden-sea-travel-water-routes-open-new-export-windows-1240606" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://www.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/BGD/product/070200" target="_blank" rel="noopener">WITS / UN Comtrade</a>.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ================= EXPORT STATISTICS ================= -->
-      <section id="statistics" class="stats-sec">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="kicker">Export Statistics</span>
-            <h2>What Bangladesh exports, where it goes — year by year</h2>
-            <p>Bangladesh's total exports — the whole country's shipments, in tonnes, by product, destination country and year. Pick a product and a year to see its destinations — the largest destination is shown in red — and how its national total has moved from year to year.</p>
-          </div>
-          <div class="stats-controls rv">
-            <div class="stats-pills" id="statsPills" role="group" aria-label="Choose a product"></div>
-            <div class="stats-year">
-              <label for="statsYear">Year</label>
-              <select id="statsYear"></select>
-            </div>
-          </div>
-          <div class="stats-grid">
-            <div class="stats-panel rv">
-              <h3 id="statsChartTitle">Exports by destination</h3>
-              <p class="sub" id="statsChartSub"></p>
-              <div id="statsChart"></div>
-            </div>
-            <div class="stats-panel rv rv-d1">
-              <h3 id="statsTrendTitle">Total by year</h3>
-              <p class="sub">All destinations combined, in tonnes.</p>
-              <div class="trend" id="statsTrend"></div>
-            </div>
-          </div>
-          <p class="guide-note">Figures are compiled from EPB export statistics, Department of Agricultural Extension (DAE) reporting and trade press as of December 2026 — sources: <a href="https://www.bayxbengal.com/industry/vegetable-export-bangladesh" target="_blank" rel="noopener">EPB data via Bay X Bengal</a>, <a href="https://www.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://www.tbsnews.net/bangladesh/jackfruit-mangos-maiden-sea-travel-water-routes-open-new-export-windows-1240606" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/BGD/product/070200" target="_blank" rel="noopener">WITS / UN Comtrade</a>. Most vegetables travel in mixed consignments, so official statistics do not publish a country split for every product and every year — the table shows the product-by-country figures that are on record.</p>
         </div>
       </section>
 
@@ -1102,7 +1106,7 @@
         <div class="apane" id="atab-prod" hidden>
           <div class="a-btns" style="margin:0 0 16px">
             <button class="a-btn" type="button" id="restoreCatalogue">তালিকা ফিরিয়ে আনুন</button>
-            <span class="meta" style="align-self:center;font-size:.88rem;color:var(--ink-soft)">সাইটের মূল তালিকার ২৮টি পণ্য ডাটাবেসে আবার লিখে দেয় — তালিকার বাইরের কোনো পণ্য মোছে না।</span>
+            <span class="meta" style="align-self:center;font-size:.88rem;color:var(--ink-soft)">সাইটের মূল তালিকার ২৭টি পণ্য ডাটাবেসে আবার লিখে দেয় — তালিকার বাইরের কোনো পণ্য মোছে না।</span>
           </div>
           <form class="aform" id="prodForm">
             <h4 id="prodFormTitle">নতুন পণ্য যোগ করুন</h4>
@@ -1140,6 +1144,11 @@
               <div class="field"><label for="cfName">সার্টিফিকেটের নাম (English) *</label><input id="cfName" type="text" placeholder="e.g. Trade Licence" required /></div>
               <div class="field"><label for="cfDesc">বিবরণ (English)</label><input id="cfDesc" type="text" placeholder="Short description…" /></div>
             </div>
+            <div class="frow">
+              <div class="field"><label for="cfImgFile">সার্টিফিকেটের ছবি / স্ক্যান আপলোড করুন</label><input id="cfImgFile" type="file" accept="image/*" /></div>
+              <div class="field"><label for="cfImg">অথবা ছবির ঠিকানা (path / URL)</label><input id="cfImg" type="text" placeholder="assets/trade-licence.jpg" /></div>
+            </div>
+            <p class="meta" id="cfImgState" hidden style="font-size:.88rem;color:var(--ink-soft);margin:0 0 12px"></p>
             <div class="a-btns">
               <button class="btn btn-green" type="submit" id="cfSave">যোগ করুন</button>
               <button class="a-btn" type="button" id="cfCancel" hidden>সম্পাদনা বাতিল</button>
@@ -1520,18 +1529,24 @@
         /* Bangladesh's TOTAL exports by product, destination and
            year, in tonnes — national figures, not MARS's own
            shipments. Seeded ONLY with verified figures on public
-           record in the Dec 2026 research: mango 2025 by country
-           (DAE, via Daily Star / Observer), cabbage to Malaysia in
-           early 2021 (Financial Express) and tomato to Malaysia in
-           2025 (WITS). The potato and guava figures the owner
-           dictated while describing the chart were examples only,
-           not real figures (he confirmed this on 2026-12-10), so
-           they are NOT seeded here and must never be added back as
-           data. Official statistics do not publish a country split
-           for every product and year — most vegetables move in
-           mixed consignments — so the owner adds further years and
-           products from the admin panel's Statistics tab; every
-           row is editable there. */
+           record in the Dec 2026 research: mango 2025 by country —
+           the full DAE list (via Daily Star / Observer) — cabbage
+           2021 by country (Financial Express: Malaysia ~5,000 t of
+           the ~6,500 t shipped, Singapore over 1,000 t, Taiwan
+           ~500 t) and tomato to Malaysia in 2025 (WITS). The
+           potato and guava figures the owner dictated while
+           describing the chart were examples only, not real
+           figures (he confirmed this on 2026-12-10), so they are
+           NOT seeded here and must never be added back as data.
+           Potato, jackfruit and litchi have verified destination
+           COUNTRIES but no published country-by-country TONNAGE,
+           and the mixed-consignment vegetables (pointed gourd,
+           brinjal, okra, green chilli) have no published split at
+           all — so those products carry no seed rows; they still
+           appear in the chart's product picker (STATS_PICKER
+           below) with an honest "no figures published" note, and
+           the owner can add real rows for them from the admin
+           panel's Statistics tab. Every row is editable there. */
         stats: [
           { product: 'Mango', year: 2025, country: 'United Kingdom', tonnes: 686 },
           { product: 'Mango', year: 2025, country: 'Saudi Arabia', tonnes: 356 },
@@ -1545,7 +1560,21 @@
           { product: 'Mango', year: 2025, country: 'Singapore', tonnes: 47 },
           { product: 'Mango', year: 2025, country: 'Canada', tonnes: 45 },
           { product: 'Mango', year: 2025, country: 'France', tonnes: 40 },
+          { product: 'Mango', year: 2025, country: 'Oman', tonnes: 21 },
+          { product: 'Mango', year: 2025, country: 'Switzerland', tonnes: 20 },
+          { product: 'Mango', year: 2025, country: 'Maldives', tonnes: 13 },
+          { product: 'Mango', year: 2025, country: 'Ireland', tonnes: 11 },
+          { product: 'Mango', year: 2025, country: 'China', tonnes: 5.2 },
+          { product: 'Mango', year: 2025, country: 'Netherlands', tonnes: 4.5 },
+          { product: 'Mango', year: 2025, country: 'Belgium', tonnes: 4 },
+          { product: 'Mango', year: 2025, country: 'United States', tonnes: 3.8 },
+          { product: 'Mango', year: 2025, country: 'Denmark', tonnes: 3 },
+          { product: 'Mango', year: 2025, country: 'Austria', tonnes: 3 },
+          { product: 'Mango', year: 2025, country: 'Hong Kong', tonnes: 3 },
+          { product: 'Mango', year: 2025, country: 'Greece', tonnes: 1.7 },
           { product: 'Cabbage', year: 2021, country: 'Malaysia', tonnes: 5000 },
+          { product: 'Cabbage', year: 2021, country: 'Singapore', tonnes: 1000 },
+          { product: 'Cabbage', year: 2021, country: 'Taiwan', tonnes: 500 },
           { product: 'Tomato', year: 2025, country: 'Malaysia', tonnes: 156 }
         ],
         enquiries: []
@@ -1623,7 +1652,9 @@
       }
       function renderCerts() {
         document.getElementById('certGrid').innerHTML = DB.certs.map(function (c) {
-          return '<div class="cert rv in"><span class="seal">' + SEAL + '</span><div><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p></div></div>';
+          return '<div class="cert rv in"><span class="seal">' + SEAL + '</span><div><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p></div>'
+            + (c.img ? '<a class="cert-img" href="' + esc(c.img) + '" target="_blank" rel="noopener"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + ' — certificate scan" loading="lazy" /></a>' : '')
+            + '</div>';
         }).join('');
       }
       function renderMarkets() {
@@ -1637,6 +1668,15 @@
          data itself, so rows the admin adds (any product, any
          year) appear here with no code change. */
       var statsProduct = '', statsYear = '';
+      /* Bangladesh's headline export products whose destination
+         countries are verified but whose country-by-country
+         tonnage is NOT published (potato, jackfruit, litchi — and
+         the mixed-consignment vegetables pointed gourd, brinjal,
+         okra and green chilli). They always appear in the picker
+         so buyers see the full export range; until the admin adds
+         real rows for one of them, its chart shows an honest
+         "no published figures" note instead of invented bars. */
+      var STATS_PICKER = ['Potato', 'Jackfruit', 'Litchi', 'Pointed Gourd', 'Brinjal', 'Okra', 'Green Chilli'];
       function fmtTonnes(n) {
         return (Math.round(n * 10) / 10).toLocaleString('en-US');
       }
@@ -1646,7 +1686,9 @@
           if (!(r.product in totals)) { totals[r.product] = 0; order.push(r.product); }
           totals[r.product] += Number(r.tonnes) || 0;
         });
-        return order.sort(function (a, b) { return totals[b] - totals[a]; });
+        var list = order.sort(function (a, b) { return totals[b] - totals[a]; });
+        STATS_PICKER.forEach(function (n) { if (list.indexOf(n) === -1) list.push(n); });
+        return list;
       }
       function renderStats() {
         var pills = document.getElementById('statsPills');
@@ -1655,13 +1697,6 @@
         var trend = document.getElementById('statsTrend');
         if (!pills || !yearSel || !chart || !trend) return;
         var prods = statsProducts();
-        if (!prods.length) {
-          pills.innerHTML = ''; yearSel.innerHTML = '';
-          chart.innerHTML = '<p class="stats-empty">No export figures are on record yet.</p>';
-          trend.innerHTML = '';
-          document.getElementById('statsChartSub').textContent = '';
-          return;
-        }
         if (prods.indexOf(statsProduct) === -1) statsProduct = prods[0];
         pills.innerHTML = prods.map(function (p) {
           return '<button type="button" data-stats-product="' + esc(p) + '"' + (p === statsProduct ? ' class="active"' : '') + '>' + esc(p) + '</button>';
@@ -1672,6 +1707,21 @@
         var years = [];
         DB.stats.forEach(function (r) { if (r.product === statsProduct && years.indexOf(r.year) === -1) years.push(r.year); });
         years.sort(function (a, b) { return b - a; });
+        if (!years.length) {
+          /* A headline export product with no published
+             country-by-country tonnage: keep it in the picker,
+             but show an honest note instead of an empty chart —
+             never invented bars. */
+          yearSel.innerHTML = '';
+          yearSel.disabled = true;
+          document.getElementById('statsChartTitle').textContent = statsProduct + ' exports by destination';
+          document.getElementById('statsChartSub').textContent = '';
+          chart.innerHTML = '<p class="stats-empty">No country-by-country tonnage is published for ' + esc(statsProduct) + ' yet — most Bangladeshi vegetables and fruits travel in mixed consignments, so official statistics record the shipment, not a split by product and country. Its verified destination countries are listed on the product card above.</p>';
+          document.getElementById('statsTrendTitle').textContent = statsProduct + ' — total by year';
+          trend.innerHTML = '<p class="stats-empty">No figures on record yet.</p>';
+          return;
+        }
+        yearSel.disabled = false;
         if (years.indexOf(statsYear) === -1) statsYear = years[0];
         yearSel.innerHTML = years.map(function (y) { return '<option value="' + y + '"' + (y === statsYear ? ' selected' : '') + '>' + y + '</option>'; }).join('');
         var rows = DB.stats.filter(function (r) { return r.product === statsProduct && r.year === statsYear; })
@@ -2128,8 +2178,9 @@
         var box = document.getElementById('certList');
         if (!DB.certs.length) { box.innerHTML = '<p class="aempty">কোনো সার্টিফিকেট নেই — উপরের ফর্ম থেকে যোগ করুন।</p>'; return; }
         box.innerHTML = DB.certs.map(function (c, i) {
-          return '<div class="aitem"><div class="a-top"><h4>' + esc(c.name) + '</h4></div>'
-            + '<div class="meta">' + esc(c.desc) + '</div>'
+          return '<div class="aitem"><div class="prod-row">' + (c.img ? '<img src="' + esc(c.img) + '" alt="" />' : '')
+            + '<div style="flex:1;min-width:0"><h4>' + esc(c.name) + '</h4>'
+            + '<div class="meta">' + esc(c.desc) + (c.img ? ' · ছবি / স্ক্যান আছে' : '') + '</div></div></div>'
             + '<div class="a-btns"><button class="a-btn" type="button" data-cert-edit="' + i + '">সম্পাদনা</button>'
             + '<button class="a-btn danger" type="button" data-cert-del="' + i + '">মুছে ফেলুন</button></div></div>';
         }).join('');
@@ -2150,6 +2201,8 @@
       function resetCertForm() {
         document.getElementById('certForm').reset();
         document.getElementById('cfId').value = '';
+        document.getElementById('cfImgState').hidden = true;
+        document.getElementById('cfImgState').textContent = '';
         document.getElementById('cfFormTitle').textContent = 'নতুন সার্টিফিকেট যোগ করুন';
         document.getElementById('cfSave').textContent = 'যোগ করুন';
         document.getElementById('cfCancel').hidden = true;
@@ -2160,25 +2213,67 @@
         document.getElementById('cfId').value = i;
         document.getElementById('cfName').value = c.name || '';
         document.getElementById('cfDesc').value = c.desc || '';
+        document.getElementById('cfImg').value = c.img && c.img.indexOf('data:') !== 0 ? c.img : '';
+        var st = document.getElementById('cfImgState');
+        if (c.img) {
+          st.hidden = false;
+          st.textContent = 'এই সার্টিফিকেটে এখন একটি ছবি / স্ক্যান আছে — নতুন ছবি আপলোড করলে বা ঠিকানা বদলালে সেটাই দেখাবে; কিছু না বদলালে আগের ছবিই থাকবে।';
+        } else { st.hidden = true; st.textContent = ''; }
         document.getElementById('cfFormTitle').textContent = 'সার্টিফিকেট সম্পাদনা করুন';
         document.getElementById('cfSave').textContent = 'সংরক্ষণ করুন';
         document.getElementById('cfCancel').hidden = false;
         document.getElementById('certForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       document.getElementById('cfCancel').addEventListener('click', resetCertForm);
+      /* Read an uploaded image file as a data URL, downscaled
+         first — the same treatment product photos get: a raw
+         phone scan is several MB of base64 and would bloat every
+         later certificate save. 1200px / JPEG keeps a licence
+         scan perfectly readable on the public card. */
+      function readImageDownscaled(file, maxPx, cb) {
+        var objUrl = URL.createObjectURL(file);
+        var imgEl = new Image();
+        function readRaw() {
+          var reader = new FileReader();
+          reader.onload = function () { cb(reader.result); };
+          reader.readAsDataURL(file);
+        }
+        imgEl.onload = function () {
+          try {
+            var scale = Math.min(1, maxPx / Math.max(imgEl.width, imgEl.height));
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(imgEl.width * scale);
+            cv.height = Math.round(imgEl.height * scale);
+            cv.getContext('2d').drawImage(imgEl, 0, 0, cv.width, cv.height);
+            URL.revokeObjectURL(objUrl);
+            cb(cv.toDataURL('image/jpeg', 0.85));
+          } catch (e2) { URL.revokeObjectURL(objUrl); readRaw(); }
+        };
+        imgEl.onerror = readRaw;
+        imgEl.src = objUrl;
+      }
       document.getElementById('certForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById('cfName').value.trim();
         if (!name) return;
-        var rec = { name: name, desc: document.getElementById('cfDesc').value.trim() };
+        var desc = document.getElementById('cfDesc').value.trim();
+        var imgPath = document.getElementById('cfImg').value.trim();
+        var file = document.getElementById('cfImgFile').files[0];
         var idVal = document.getElementById('cfId').value;
         var certEdit = idVal !== '' && !!DB.certs[parseInt(idVal, 10)];
-        if (certEdit) DB.certs[parseInt(idVal, 10)] = rec;
-        else DB.certs.push(rec);
-        pendingSaveLabel = certEdit ? 'সার্টিফিকেটের পরিবর্তন সেভ হয়েছে' : '"' + name + '" সার্টিফিকেট যোগ হয়েছে';
-        saveCerts();
-        resetCertForm();
-        renderSite(); renderAdmin();
+        function finish(imgVal) {
+          var rec = { name: name, desc: desc };
+          if (imgVal) rec.img = imgVal;
+          else if (certEdit && DB.certs[parseInt(idVal, 10)].img) rec.img = DB.certs[parseInt(idVal, 10)].img; // editing without a new image keeps the existing scan
+          if (certEdit) DB.certs[parseInt(idVal, 10)] = rec;
+          else DB.certs.push(rec);
+          pendingSaveLabel = certEdit ? 'সার্টিফিকেটের পরিবর্তন সেভ হয়েছে' : '"' + name + '" সার্টিফিকেট যোগ হয়েছে';
+          saveCerts();
+          resetCertForm();
+          renderSite(); renderAdmin();
+        }
+        if (file) readImageDownscaled(file, 1200, finish);
+        else finish(imgPath || null);
       });
       function renderMktList() {
         var box = document.getElementById('mktList');
