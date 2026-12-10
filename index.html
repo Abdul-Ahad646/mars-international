@@ -136,7 +136,8 @@
         .brand .bname{font-size:1.08rem}
         .brand .bsub{font-size:.6rem;letter-spacing:.13em}
         .brand img{width:40px;height:40px}
-        .brand-wrap{gap:10px}
+        .brand-wrap{gap:10px;min-width:0}
+        .brand-text{min-width:0}
         .brand-text .bname{font-size:1.08rem}
         .brand-text .bsub{font-size:.6rem;letter-spacing:.13em}
         .brand-logo img{width:40px;height:40px}
@@ -400,6 +401,12 @@
       .trend .tyear{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
       .trend .tcol.sel .tyear{color:var(--ink);font-weight:700}
       .stats-empty{color:var(--ink-soft);font-size:.95rem;padding:8px 0}
+      .epb-table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+      .epb-table th,.epb-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:break-word}
+      .epb-table th:first-child,.epb-table td:first-child{text-align:left;font-weight:600;width:25%}
+      .epb-table thead th{color:var(--ink-soft);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+      .epb-table tbody tr:last-child td{border-bottom:0}
+      @media (max-width:560px){.epb-table{font-size:.8rem}.epb-table th,.epb-table td{padding:7px 4px}.epb-table thead th{font-size:.66rem;letter-spacing:.02em}}
 
       /* ---------- contact ---------- */
       .contact{background:var(--green-950);color:#eaf5e9}
@@ -736,7 +743,7 @@
           <div class="sec-head rv">
             <span class="kicker">Export Statistics</span>
             <h2>What Bangladesh exports, where it goes — year by year</h2>
-            <p>Bangladesh's total exports — the whole country's shipments, in tonnes, by product, destination country and year. Pick a product and a year to see its destinations — the largest destination is shown in red — and how its national total has moved from year to year.</p>
+            <p>Bangladesh's total exports — the whole country's shipments, in tonnes, by product, destination country and year, covering 2020–2025 wherever a figure is published. Pick a product and a year to see its destinations — the largest destination is shown in red — and how its national total has moved from year to year. Where a source publishes only a national total, the chart shows that total as a single bar instead of an invented country split.</p>
           </div>
           <div class="stats-controls rv">
             <div class="stats-pills" id="statsPills" role="group" aria-label="Choose a product"></div>
@@ -757,7 +764,19 @@
               <div class="trend" id="statsTrend"></div>
             </div>
           </div>
-          <p class="guide-note">Figures are compiled from EPB export statistics, Department of Agricultural Extension (DAE) reporting and trade press as of December 2026 — sources: <a href="https://www.bayxbengal.com/industry/vegetable-export-bangladesh" target="_blank" rel="noopener">EPB data via Bay X Bengal</a>, <a href="https://www.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://www.tbsnews.net/bangladesh/jackfruit-mangos-maiden-sea-travel-water-routes-open-new-export-windows-1240606" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/BGD/product/070200" target="_blank" rel="noopener">WITS / UN Comtrade</a>. Most vegetables travel in mixed consignments, so official statistics do not publish a country split for every product and every year — the chart shows the product-by-country figures that are on record, and products listed above without figures are the ones no published country split exists for yet.</p>
+          <div class="stats-panel rv" style="margin-top:22px">
+            <h3>Vegetable &amp; fruit exports by value — EPB</h3>
+            <p class="sub">Bangladesh's total exports by value in EPB's own broad categories, US$ million, by fiscal year (July–June). EPB publishes values at this category level only — no product or country split. For FY2019-20, EPB put vegetable exports at US$164 million, including US$32.38 million to the United Kingdom and US$18.30 million to the UAE.</p>
+            <table class="epb-table">
+              <thead><tr><th scope="col">EPB category</th><th scope="col">FY2020-21</th><th scope="col">FY2021-22</th><th scope="col">FY2022-23</th><th scope="col">FY2023-24</th><th scope="col">FY2024-25</th></tr></thead>
+              <tbody>
+                <tr><td>Vegetables</td><td>118.73</td><td>99.91</td><td>61.14</td><td>112.47</td><td>81.12</td></tr>
+                <tr><td>Fruits</td><td>—</td><td>0.58</td><td>1.06</td><td>29.24</td><td>67.51</td></tr>
+              </tbody>
+            </table>
+            <p class="sub" style="margin:14px 0 0">No EPB fruit figure for FY2020-21 was found in the published sources consulted. The fruit row is EPB's own category exactly as published via BSS — its sharp rise after FY2022-23 is not explained in the source, and it is not the same measure as the HS08 fruit series, so the two should not be compared directly.</p>
+          </div>
+          <p class="guide-note">How to read these figures: they are Bangladesh's national exports, not MARS's own shipments, compiled in December 2026 from published sources only — EPB export statistics, DAE and Plant Quarantine figures reported by the trade press, and FAOSTAT series. Years follow each source's own basis: FAOSTAT figures are calendar years, and the latest FAOSTAT year published is 2024, so no calendar-2025 product figures exist yet; DAE fiscal years and seasons are shown by the year they end in, so FY2024-25 appears as 2025. A bar labelled &ldquo;Total&rdquo; is a published total with no published country split — no split has been estimated. Some products are published only inside combined items: the gourds appear only in the combined &ldquo;Pumpkin, Squash &amp; Gourd&rdquo; series, the cauliflower figures combine cauliflower and broccoli, and guava appears only in FAOSTAT's combined &ldquo;Mango &amp; Guava&rdquo; item. Pointed gourd, bottle gourd, snake gourd, ridge gourd, yardlong bean, okra, guava, watermelon, coconut, papaya, lemon, teasle gourd and dragon fruit have no separately published export figures for any year 2020–2025, so the picker lists them with an explanation rather than invented numbers. A few published figures conflict — jackfruit FY2024-25 is also reported as 1,083 t; the chart uses the DAE figure of 1,199.27 t reported by the Daily Sun. The mango 2023 destination split is the position published on 8 August 2023, when 2,700 tonnes had been shipped that season. Sources: <a href="https://www.bssnews.net/business/352715" target="_blank" rel="noopener">EPB data via BSS</a>, <a href="https://www.tbsnews.net/bangladesh/vegetable-exports-quadruple-amid-stable-local-market-1180736" target="_blank" rel="noopener">The Business Standard</a>, <a href="https://online-d11.thedailystar.net/business/news/mango-exports-rebound-quality-production-improve-3993161" target="_blank" rel="noopener">The Daily Star</a>, <a href="https://www.daily-sun.com/20/885619" target="_blank" rel="noopener">Daily Sun</a>, <a href="https://tob.news/cabbage-exports-soar-as-quality-improves/" target="_blank" rel="noopener">Times of Bangladesh</a>, <a href="https://divercitytimes.com/agriculture/trade/bangladesh-export-of-potato" target="_blank" rel="noopener">FAOSTAT series via DiverCityTimes</a>.</p>
         </div>
       </section>
 
@@ -1548,25 +1567,39 @@
         markets: ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'United Kingdom', 'Ireland', 'Italy', 'Germany', 'France', 'Sweden', 'Netherlands', 'Belgium', 'Denmark', 'Austria', 'Greece', 'Spain', 'Portugal', 'Poland', 'Switzerland', 'Malta', 'Malaysia', 'Singapore', 'Indonesia', 'Taiwan', 'Vietnam', 'Philippines', 'Hong Kong', 'China', 'Japan', 'South Korea', 'India', 'Nepal', 'Sri Lanka', 'Maldives', 'Myanmar', 'United States', 'Canada', 'Australia', 'New Zealand'],
         /* Bangladesh's TOTAL exports by product, destination and
            year, in tonnes — national figures, not MARS's own
-           shipments. Seeded ONLY with verified figures on public
-           record in the Dec 2026 research: mango 2025 by country —
-           the full DAE list (via Daily Star / Observer) — cabbage
-           2021 by country (Financial Express: Malaysia ~5,000 t of
-           the ~6,500 t shipped, Singapore over 1,000 t, Taiwan
-           ~500 t) and tomato to Malaysia in 2025 (WITS). The
-           potato and guava figures the owner dictated while
-           describing the chart were examples only, not real
-           figures (he confirmed this on 2026-12-10), so they are
-           NOT seeded here and must never be added back as data.
-           Potato, jackfruit and litchi have verified destination
-           COUNTRIES but no published country-by-country TONNAGE,
-           and the mixed-consignment vegetables (pointed gourd,
-           brinjal, okra, green chilli) have no published split at
-           all — so those products carry no seed rows; they still
-           appear in the chart's product picker (STATS_PICKER
-           below) with an honest "no figures published" note, and
-           the owner can add real rows for them from the admin
-           panel's Statistics tab. Every row is editable there. */
+           shipments. Expanded in Dec 2026 from a dedicated
+           published-figures-only research pass (EPB, DAE / Plant
+           Quarantine, FAOSTAT, and the trade press reporting
+           them). Rules this seed follows:
+           - Only figures actually published by a named source;
+             nothing estimated, interpolated or derived.
+           - Where a source publishes only a total, the row's
+             country reads "Total — all destinations" (or the
+             exact narrower scope, e.g. "Total — Chattogram port
+             only"), so the chart shows one honestly scoped bar
+             instead of an invented country split.
+           - FAOSTAT figures are calendar years (the latest
+             FAOSTAT year published is 2024, so no calendar-2025
+             product figures exist); DAE fiscal years and seasons
+             are labelled by the year they end in (FY2024-25
+             appears as 2025).
+           - Combined published items keep their combined names:
+             "Pumpkin, Squash & Gourd" (all gourds together —
+             never presented as pumpkin alone), "Mango & Guava
+             (combined)", and the cauliflower rows are FAOSTAT's
+             combined "cauliflower and broccoli" item.
+           - Pointed gourd, bottle gourd, snake gourd, ridge
+             gourd, yardlong bean, okra, guava, watermelon,
+             coconut, papaya, lemon, teasle gourd and dragon
+             fruit have NO separately published export series
+             for 2020–2025: they stay in the picker (STATS_PICKER
+             below) with an honest no-data note, never invented
+             bars.
+           - The potato and guava figures the owner dictated while
+             describing the chart were examples only, not real
+             figures (he confirmed this on 2026-12-10), so they
+             are NOT seeded here and must never be added back.
+           Every row stays editable in the admin Statistics tab. */
         stats: [
           { product: 'Mango', year: 2025, country: 'United Kingdom', tonnes: 686 },
           { product: 'Mango', year: 2025, country: 'Saudi Arabia', tonnes: 356 },
@@ -1592,10 +1625,145 @@
           { product: 'Mango', year: 2025, country: 'Austria', tonnes: 3 },
           { product: 'Mango', year: 2025, country: 'Hong Kong', tonnes: 3 },
           { product: 'Mango', year: 2025, country: 'Greece', tonnes: 1.7 },
+          /* Mango 2023: the destination split published on
+             8 Aug 2023 (Daily Star / Financial Express), when
+             2,700 t had been shipped that season; the countries
+             listed in the source sum to 2,607 t. Mango 2022
+             (1,757 t, DAE FY2021-22) and 2024 (1,321 t, DAE
+             FY2023-24): published season totals only, no country
+             split published. */
+          { product: 'Mango', year: 2023, country: 'United Kingdom', tonnes: 1256 },
+          { product: 'Mango', year: 2023, country: 'Italy', tonnes: 296 },
+          { product: 'Mango', year: 2023, country: 'Saudi Arabia', tonnes: 260 },
+          { product: 'Mango', year: 2023, country: 'Kuwait', tonnes: 218 },
+          { product: 'Mango', year: 2023, country: 'United Arab Emirates', tonnes: 137 },
+          { product: 'Mango', year: 2023, country: 'Qatar', tonnes: 111 },
+          { product: 'Mango', year: 2023, country: 'France', tonnes: 85 },
+          { product: 'Mango', year: 2023, country: 'Germany', tonnes: 70 },
+          { product: 'Mango', year: 2023, country: 'Sweden', tonnes: 65 },
+          { product: 'Mango', year: 2023, country: 'Singapore', tonnes: 55 },
+          { product: 'Mango', year: 2023, country: 'Canada', tonnes: 40 },
+          { product: 'Mango', year: 2023, country: 'Switzerland', tonnes: 14 },
+          { product: 'Mango', year: 2024, country: 'Total — all destinations', tonnes: 1321 },
+          { product: 'Mango', year: 2022, country: 'Total — all destinations', tonnes: 1757 },
           { product: 'Cabbage', year: 2021, country: 'Malaysia', tonnes: 5000 },
           { product: 'Cabbage', year: 2021, country: 'Singapore', tonnes: 1000 },
           { product: 'Cabbage', year: 2021, country: 'Taiwan', tonnes: 500 },
-          { product: 'Tomato', year: 2025, country: 'Malaysia', tonnes: 156 }
+          { product: 'Tomato', year: 2025, country: 'Malaysia', tonnes: 156 },
+          /* Potato — FAOSTAT calendar-year totals 2020–2022
+             (59,110.49 t / 63,442.11 t / 70,678.54 t); DAE totals
+             for FY2023-24 (12,112 t, Daily Star) and FY2024-25
+             (62,135 t, all routes). No published total was found
+             for 2023. The FY2024-25 country split is published by
+             VALUE only (EPB via TBS: Malaysia US$7.32m, Nepal
+             US$2.38m, UAE US$1.56m, Sri Lanka US$1.41m…), so it
+             cannot be charted in tonnes and is not seeded as
+             tonnage. */
+          { product: 'Potato', year: 2020, country: 'Total — all destinations', tonnes: 59110.49 },
+          { product: 'Potato', year: 2021, country: 'Total — all destinations', tonnes: 63442.11 },
+          { product: 'Potato', year: 2022, country: 'Total — all destinations', tonnes: 70678.54 },
+          { product: 'Potato', year: 2024, country: 'Total — all destinations', tonnes: 12112 },
+          { product: 'Potato', year: 2025, country: 'Total — all destinations', tonnes: 62135 },
+          /* Cabbage — FAOSTAT calendar-year totals (the 2021
+             destination rows above are the Financial Express
+             figures); 2025 is the Chattogram port fiscal-year
+             figure, Plant Quarantine via Times of Bangladesh,
+             with Malaysia the primary destination. */
+          { product: 'Cabbage', year: 2020, country: 'Total — all destinations', tonnes: 409.51 },
+          { product: 'Cabbage', year: 2022, country: 'Total — all destinations', tonnes: 5456.77 },
+          { product: 'Cabbage', year: 2023, country: 'Total — all destinations', tonnes: 2139.37 },
+          { product: 'Cabbage', year: 2024, country: 'Total — all destinations', tonnes: 1215.87 },
+          { product: 'Cabbage', year: 2025, country: 'Total — Chattogram port only', tonnes: 15706 },
+          /* Jackfruit — DAE fiscal-year totals via Daily Sun:
+             FY2021-22 1,300 t, FY2022-23 2,231.82 t, FY2023-24
+             2,024.10 t, FY2024-25 1,199.27 t (the FY2024-25
+             figure is also reported elsewhere as 1,083 t — the
+             DAE figure via Daily Sun is used). No country split
+             published for any year. */
+          { product: 'Jackfruit', year: 2022, country: 'Total — all destinations', tonnes: 1300 },
+          { product: 'Jackfruit', year: 2023, country: 'Total — all destinations', tonnes: 2231.82 },
+          { product: 'Jackfruit', year: 2024, country: 'Total — all destinations', tonnes: 2024.1 },
+          { product: 'Jackfruit', year: 2025, country: 'Total — all destinations', tonnes: 1199.27 },
+          /* Tomato — FAOSTAT calendar-year totals 2020–2024
+             (the 2025 Malaysia row above stands as previously
+             verified). No country split published for these
+             years. */
+          { product: 'Tomato', year: 2020, country: 'Total — all destinations', tonnes: 2.22 },
+          { product: 'Tomato', year: 2021, country: 'Total — all destinations', tonnes: 139 },
+          { product: 'Tomato', year: 2022, country: 'Total — all destinations', tonnes: 99.02 },
+          { product: 'Tomato', year: 2023, country: 'Total — all destinations', tonnes: 280.27 },
+          { product: 'Tomato', year: 2024, country: 'Total — all destinations', tonnes: 52.97 },
+          /* Cucumber, brinjal, cauliflower, banana and spinach —
+             FAOSTAT calendar-year totals via DiverCityTimes;
+             no country split is published for any of them.
+             Cauliflower rows are FAOSTAT's combined "cauliflower
+             and broccoli" item, not cauliflower alone. Spinach
+             rows are spinach only. */
+          { product: 'Cucumber', year: 2020, country: 'Total — all destinations', tonnes: 108.57 },
+          { product: 'Cucumber', year: 2021, country: 'Total — all destinations', tonnes: 256.82 },
+          { product: 'Cucumber', year: 2022, country: 'Total — all destinations', tonnes: 475.37 },
+          { product: 'Cucumber', year: 2023, country: 'Total — all destinations', tonnes: 572.55 },
+          { product: 'Cucumber', year: 2024, country: 'Total — all destinations', tonnes: 45.87 },
+          { product: 'Brinjal', year: 2020, country: 'Total — all destinations', tonnes: 241 },
+          { product: 'Brinjal', year: 2021, country: 'Total — all destinations', tonnes: 296 },
+          { product: 'Brinjal', year: 2022, country: 'Total — all destinations', tonnes: 517.74 },
+          { product: 'Brinjal', year: 2023, country: 'Total — all destinations', tonnes: 501.68 },
+          { product: 'Brinjal', year: 2024, country: 'Total — all destinations', tonnes: 222.47 },
+          { product: 'Cauliflower', year: 2020, country: 'Total — all destinations', tonnes: 61.12 },
+          { product: 'Cauliflower', year: 2021, country: 'Total — all destinations', tonnes: 248.17 },
+          { product: 'Cauliflower', year: 2022, country: 'Total — all destinations', tonnes: 63.51 },
+          { product: 'Cauliflower', year: 2023, country: 'Total — all destinations', tonnes: 84.98 },
+          { product: 'Cauliflower', year: 2024, country: 'Total — all destinations', tonnes: 19 },
+          { product: 'Banana', year: 2020, country: 'Total — all destinations', tonnes: 61.99 },
+          { product: 'Banana', year: 2021, country: 'Total — all destinations', tonnes: 21.49 },
+          { product: 'Banana', year: 2022, country: 'Total — all destinations', tonnes: 154.65 },
+          { product: 'Banana', year: 2023, country: 'Total — all destinations', tonnes: 62.53 },
+          { product: 'Banana', year: 2024, country: 'Total — all destinations', tonnes: 8.33 },
+          { product: 'Spinach', year: 2020, country: 'Total — all destinations', tonnes: 230.09 },
+          { product: 'Spinach', year: 2021, country: 'Total — all destinations', tonnes: 125.57 },
+          { product: 'Spinach', year: 2022, country: 'Total — all destinations', tonnes: 29.11 },
+          { product: 'Spinach', year: 2023, country: 'Total — all destinations', tonnes: 28.37 },
+          { product: 'Spinach', year: 2024, country: 'Total — all destinations', tonnes: 22.79 },
+          /* Litchi — Hortex Foundation fiscal-year totals:
+             FY2021-22 149 t; FY2022-23 112 t (to 7 Jun 2023).
+             No published figure for other years. */
+          { product: 'Litchi', year: 2022, country: 'Total — all destinations', tonnes: 149 },
+          { product: 'Litchi', year: 2023, country: 'Total — all destinations', tonnes: 112 },
+          /* Pineapple — FAOSTAT calendar-year totals 2020–2022;
+             DAE Plant Quarantine fiscal totals FY2022-23
+             74.256 t and FY2023-24 71.188 t; Ministry of
+             Agriculture FY2024-25 100.60 t. */
+          { product: 'Pineapple', year: 2020, country: 'Total — all destinations', tonnes: 0.97 },
+          { product: 'Pineapple', year: 2021, country: 'Total — all destinations', tonnes: 9.06 },
+          { product: 'Pineapple', year: 2022, country: 'Total — all destinations', tonnes: 18.95 },
+          { product: 'Pineapple', year: 2023, country: 'Total — all destinations', tonnes: 74.256 },
+          { product: 'Pineapple', year: 2024, country: 'Total — all destinations', tonnes: 71.188 },
+          { product: 'Pineapple', year: 2025, country: 'Total — all destinations', tonnes: 100.6 },
+          /* Betel nut (areca nut) — FAOSTAT 2024: 10,917.07 t.
+             No exact figure was retrieved for 2020–2023 or 2025.
+             Not betel leaf — a different product (EPB put betel
+             LEAF at US$21.45m in FY2024-25). */
+          { product: 'Betel Nut', year: 2024, country: 'Total — all destinations', tonnes: 10917.07 },
+          /* FAOSTAT's combined "Pumpkin, squash and gourd" item —
+             ALL gourds together (pumpkin, pointed gourd, bottle
+             gourd, snake gourd, ridge gourd…), NOT pumpkin alone.
+             No single gourd has a separate published series. */
+          { product: 'Pumpkin, Squash & Gourd', year: 2020, country: 'Total — all destinations', tonnes: 1705.28 },
+          { product: 'Pumpkin, Squash & Gourd', year: 2021, country: 'Total — all destinations', tonnes: 4294.09 },
+          { product: 'Pumpkin, Squash & Gourd', year: 2022, country: 'Total — all destinations', tonnes: 5230.2 },
+          { product: 'Pumpkin, Squash & Gourd', year: 2023, country: 'Total — all destinations', tonnes: 8783.1 },
+          { product: 'Pumpkin, Squash & Gourd', year: 2024, country: 'Total — all destinations', tonnes: 2030.97 },
+          /* FAOSTAT's combined mango & guava item — the only
+             published series that includes guava at all; guava
+             alone has no separate published figure for any
+             year. */
+          { product: 'Mango & Guava (combined)', year: 2020, country: 'Total — all destinations', tonnes: 280.21 },
+          { product: 'Mango & Guava (combined)', year: 2021, country: 'Total — all destinations', tonnes: 1279.09 },
+          { product: 'Mango & Guava (combined)', year: 2022, country: 'Total — all destinations', tonnes: 1569.91 },
+          /* Green chilli — no exact annual total is published for
+             any year 2020–2025; the only scoped figure found is
+             sea exports via Chattogram, Jan–Aug 2025 (TBS). */
+          { product: 'Green Chilli', year: 2025, country: 'Total — Chattogram port, sea only (Jan–Aug)', tonnes: 277 }
         ],
         enquiries: []
       };
@@ -1688,15 +1856,22 @@
          data itself, so rows the admin adds (any product, any
          year) appear here with no code change. */
       var statsProduct = '', statsYear = '';
-      /* Bangladesh's headline export products whose destination
-         countries are verified but whose country-by-country
-         tonnage is NOT published (potato, jackfruit, litchi — and
-         the mixed-consignment vegetables pointed gourd, brinjal,
-         okra and green chilli). They always appear in the picker
-         so buyers see the full export range; until the admin adds
-         real rows for one of them, its chart shows an honest
-         "no published figures" note instead of invented bars. */
-      var STATS_PICKER = ['Potato', 'Jackfruit', 'Litchi', 'Pointed Gourd', 'Brinjal', 'Okra', 'Green Chilli'];
+      /* Export products that have NO separately published
+         export series for any year 2020–2025 in any source
+         consulted (EPB, DAE, FAOSTAT, Comtrade): pointed gourd,
+         bottle gourd, snake gourd, ridge gourd, yardlong bean
+         and okra travel only in mixed consignments and inside
+         combined items (the gourds inside "Pumpkin, Squash &
+         Gourd"); guava appears only inside FAOSTAT's combined
+         mango & guava item; watermelon and coconut have no
+         published annual export total either, and no separately
+         published series was found for papaya, lemon, teasle
+         gourd or dragon fruit. They always appear
+         in the picker so buyers see the full export range, with
+         an honest "no published figures" note instead of
+         invented bars, until the admin adds real rows for one
+         of them. */
+      var STATS_PICKER = ['Pointed Gourd', 'Bottle Gourd', 'Snake Gourd', 'Ridge Gourd', 'Yardlong Bean', 'Okra', 'Guava', 'Watermelon', 'Coconut', 'Papaya', 'Lemon', 'Teasle Gourd', 'Dragon Fruit'];
       function fmtTonnes(n) {
         return (Math.round(n * 10) / 10).toLocaleString('en-US');
       }
@@ -1736,7 +1911,7 @@
           yearSel.disabled = true;
           document.getElementById('statsChartTitle').textContent = statsProduct + ' exports by destination';
           document.getElementById('statsChartSub').textContent = '';
-          chart.innerHTML = '<p class="stats-empty">No country-by-country tonnage is published for ' + esc(statsProduct) + ' yet — most Bangladeshi vegetables and fruits travel in mixed consignments, so official statistics record the shipment, not a split by product and country. Its verified destination countries are listed on the product card above.</p>';
+          chart.innerHTML = '<p class="stats-empty">No separate export series is published for ' + esc(statsProduct) + ' for any year 2020–2025 — it travels in mixed consignments, so official statistics record the shipment, not a figure for this product on its own. Where a combined published item covers it (the gourds inside &ldquo;Pumpkin, Squash &amp; Gourd&rdquo;, guava inside &ldquo;Mango &amp; Guava (combined)&rdquo;), that combined series is listed in the picker under its own name — it is never presented as this product&rsquo;s own figure. Its verified destination countries are listed on the product card above.</p>';
           document.getElementById('statsTrendTitle').textContent = statsProduct + ' — total by year';
           trend.innerHTML = '<p class="stats-empty">No figures on record yet.</p>';
           return;
@@ -1748,8 +1923,15 @@
           .sort(function (a, b) { return (Number(b.tonnes) || 0) - (Number(a.tonnes) || 0); });
         var total = rows.reduce(function (s, r) { return s + (Number(r.tonnes) || 0); }, 0);
         var max = rows.length ? (Number(rows[0].tonnes) || 0) : 0;
-        document.getElementById('statsChartTitle').textContent = statsProduct + ' exports by destination — ' + statsYear;
-        document.getElementById('statsChartSub').innerHTML = 'Total <b>' + fmtTonnes(total) + ' tonnes</b> to ' + rows.length + (rows.length === 1 ? ' destination' : ' destinations') + ' on record.';
+        /* Rows whose "country" is a scoped total ("Total — …")
+           are published totals with no country split: present
+           them as one honestly labelled bar, not as a fake
+           destination. */
+        var totalOnly = rows.length > 0 && rows.every(function (r) { return String(r.country).indexOf('Total — ') === 0; });
+        document.getElementById('statsChartTitle').textContent = statsProduct + (totalOnly ? ' exports — ' : ' exports by destination — ') + statsYear;
+        document.getElementById('statsChartSub').innerHTML = totalOnly
+          ? 'Published total <b>' + fmtTonnes(total) + ' tonnes</b> — no country-by-country split is published for this product and year, so the total is shown as a single bar, scoped exactly as its label states.'
+          : 'Total <b>' + fmtTonnes(total) + ' tonnes</b> to ' + rows.length + (rows.length === 1 ? ' destination' : ' destinations') + ' on record.';
         chart.innerHTML = rows.map(function (r, i) {
           var t = Number(r.tonnes) || 0;
           var pct = max > 0 ? Math.max(2, Math.round(t / max * 100)) : 0;
