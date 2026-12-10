@@ -1183,7 +1183,7 @@
             </div>
             <div class="frow">
               <div class="field"><label for="sfCountry">গন্তব্য দেশ (English) *</label><input id="sfCountry" type="text" placeholder="e.g. Malaysia" required /></div>
-              <div class="field"><label for="sfTonnes">পরিমাণ (টন) *</label><input id="sfTonnes" type="number" min="0" step="any" placeholder="e.g. 10000" required /></div>
+              <div class="field"><label for="sfTonnes">পরিমাণ (টন) *</label><input id="sfTonnes" type="number" min="0" step="any" placeholder="e.g. 250" required /></div>
             </div>
             <div class="a-btns">
               <button class="btn btn-green" type="submit" id="sfSave">যোগ করুন</button>
@@ -1531,26 +1531,20 @@
         markets: ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'United Kingdom', 'Ireland', 'Italy', 'Germany', 'France', 'Sweden', 'Netherlands', 'Belgium', 'Denmark', 'Austria', 'Greece', 'Spain', 'Portugal', 'Poland', 'Switzerland', 'Malta', 'Malaysia', 'Singapore', 'Indonesia', 'Taiwan', 'Vietnam', 'Philippines', 'Hong Kong', 'China', 'Japan', 'South Korea', 'India', 'Nepal', 'Sri Lanka', 'Maldives', 'Myanmar', 'United States', 'Canada', 'Australia', 'New Zealand'],
         /* Bangladesh's TOTAL exports by product, destination and
            year, in tonnes — national figures, not MARS's own
-           shipments. Seeded with the owner's own starter figures
-           for potato and guava (given by him as the chart's
-           example data) and the product-by-country figures on
-           public record in the Dec 2026 research: mango 2025 by
-           country (DAE, via Daily Star / Observer), cabbage to
-           Malaysia in early 2021 (Financial Express) and tomato to
-           Malaysia in 2025 (WITS). Official statistics do not
-           publish a country split for every product and year —
-           most vegetables move in mixed consignments — so the
-           owner adds further years and products from the admin
-           panel's Statistics tab; every row is editable there. */
+           shipments. Seeded ONLY with verified figures on public
+           record in the Dec 2026 research: mango 2025 by country
+           (DAE, via Daily Star / Observer), cabbage to Malaysia in
+           early 2021 (Financial Express) and tomato to Malaysia in
+           2025 (WITS). The potato and guava figures the owner
+           dictated while describing the chart were examples only,
+           not real figures (he confirmed this on 2026-12-10), so
+           they are NOT seeded here and must never be added back as
+           data. Official statistics do not publish a country split
+           for every product and year — most vegetables move in
+           mixed consignments — so the owner adds further years and
+           products from the admin panel's Statistics tab; every
+           row is editable there. */
         stats: [
-          { product: 'Potato', year: 2025, country: 'Malaysia', tonnes: 10000 },
-          { product: 'Potato', year: 2025, country: 'Saudi Arabia', tonnes: 6000 },
-          { product: 'Potato', year: 2026, country: 'Malaysia', tonnes: 12000 },
-          { product: 'Potato', year: 2026, country: 'Saudi Arabia', tonnes: 7000 },
-          { product: 'Guava', year: 2025, country: 'Italy', tonnes: 300 },
-          { product: 'Guava', year: 2025, country: 'Saudi Arabia', tonnes: 200 },
-          { product: 'Guava', year: 2026, country: 'Italy', tonnes: 350 },
-          { product: 'Guava', year: 2026, country: 'Saudi Arabia', tonnes: 150 },
           { product: 'Mango', year: 2025, country: 'United Kingdom', tonnes: 686 },
           { product: 'Mango', year: 2025, country: 'Saudi Arabia', tonnes: 356 },
           { product: 'Mango', year: 2025, country: 'Italy', tonnes: 264 },
