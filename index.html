@@ -178,7 +178,7 @@
       .hero p.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:rgba(255,255,255,.86);max-width:600px;animation:fadeDown .8s .45s ease both}
       .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;animation:fadeDown .8s .6s ease both}
       .hero-stats{
-        position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);
+        position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);
         border-top:1px solid rgba(255,255,255,.18);
       }
       .hstat{padding:24px 18px 28px;border-left:1px solid rgba(255,255,255,.14)}
@@ -186,7 +186,7 @@
       .hstat b{font-family:"Sora",sans-serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;display:block;color:#fff}
       .hstat b i{font-style:normal;color:var(--gold)}
       .hstat>span{font-size:.86rem;color:rgba(255,255,255,.72);font-weight:500}
-      @media (max-width:720px){.hero-stats{grid-template-columns:1fr 1fr}.hstat{padding-left:0;border-left:0}}
+      @media (max-width:720px){.hero-stats{grid-template-columns:1fr 1fr}.hstat{padding-left:0;border-left:0}.hstat:last-child{grid-column:1/-1}}
 
       /* ---------- marquee ---------- */
       .marquee{background:var(--green-900);color:#eaf5e9;overflow:hidden;padding:15px 0;border-block:3px solid var(--gold)}
@@ -665,6 +665,7 @@
             </div>
           </div>
           <div class="hero-stats">
+            <div class="hstat"><b>100<i>%</i></b><span>Shipments fully documented</span></div>
             <div class="hstat"><b><span data-count="0" data-hero="products">0</span></b><span>Products in our export range</span></div>
             <div class="hstat"><b><span data-count="0" data-hero="certs">0</span></b><span>Licences &amp; certificates</span></div>
             <div class="hstat"><b><span data-count="0" data-hero="markets">0</span></b><span>Target markets</span></div>
@@ -1670,9 +1671,11 @@
         if (!sel.value) sel.selectedIndex = 0;
       }
       function updateStats() {
-        /* Every hero number is counted live from the database —
-           nothing is fixed: products, certificates, markets and
-           statistic rows show exactly how many the admin has. */
+        /* Hero counts for products, certificates, markets and
+           statistic rows are counted live from the database —
+           they show exactly how many the admin has. The one
+           exception is "Shipments fully documented", which is
+           the business's standing claim and always shows 100%. */
         var counts = { products: DB.products.length, certs: DB.certs.length, markets: DB.markets.length, stats: DB.stats.length };
         document.querySelectorAll('[data-hero]').forEach(function (el) {
           var v = counts[el.getAttribute('data-hero')] || 0;
